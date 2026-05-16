@@ -1,0 +1,31 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+*.jks
+*.keystore
+
+# App build outputs
+/app/build/
+/app/release/
+
+# IDE
+*.apk
+*.aab
+*.dex
+*.class
+bin/
+gen/
+out/
+
+# Google Services
+# google-services.json
+
+# Misc
+*.log
+*.tmp

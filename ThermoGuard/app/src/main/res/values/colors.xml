@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="deep_dark">#FF0D1117</color>
+    <color name="dark_surface">#FF161B22</color>
+    <color name="subtle_border">#FF30363D</color>
+    <color name="primary_text">#FFE6EDF3</color>
+    <color name="secondary_text">#FF8B949E</color>
+    <color name="cyber_teal">#FF00D4AA</color>
+    <color name="alert_orange">#FFFF6B35</color>
+    <color name="danger_red">#FFFF4444</color>
+    <color name="ice_blue">#FF58A6FF</color>
+    <color name="neutral_gray">#FF484F58</color>
+    <color name="cyber_teal_dark">#FF009B7D</color>
+    <color name="alert_orange_dark">#FFCC5528</color>
+    <color name="status_online">#FF00D4AA</color>
+    <color name="status_offline">#FF484F58</color>
+    <color name="status_alert">#FFFF4444</color>
+</resources>

@@ -1,0 +1,513 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/deep_dark">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/settingsTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_title"
+            android:textColor="@color/primary_text"
+            android:textSize="20sp"
+            android:fontFamily="sans-serif-medium"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/thresholdCard"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            style="@style/Widget.ThermoGuard.Card"
+            app:layout_constraintTop_toBottomOf="@id/settingsTitle"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/threshold_settings"
+                    android:textColor="@color/primary_text"
+                    android:textSize="16sp"
+                    android:fontFamily="sans-serif-medium" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="所有传感器默认使用此阈值，场景模式会覆盖此设置"
+                    android:textColor="@color/secondary_text"
+                    android:textSize="11sp"
+                    android:layout_marginTop="4dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/threshold_high"
+                    android:textColor="@color/secondary_text"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="4dp">
+
+                    <com.google.android.material.slider.Slider
+                        android:id="@+id/sliderHighThreshold"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:valueFrom="20.0"
+                        android:valueTo="60.0"
+                        android:value="35.0"
+                        app:trackColor="@color/alert_orange"
+                        app:thumbColor="@color/alert_orange" />
+
+                    <TextView
+                        android:id="@+id/highThresholdValue"
+                        android:layout_width="60dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="end"
+                        android:text="35 C"
+                        android:textColor="@color/primary_text"
+                        android:textSize="14sp" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/threshold_low"
+                    android:textColor="@color/secondary_text"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.slider.Slider
+                        android:id="@+id/sliderLowThreshold"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:valueFrom="-10.0"
+                        android:valueTo="20.0"
+                        android:value="5.0"
+                        app:trackColor="@color/ice_blue"
+                        app:thumbColor="@color/ice_blue" />
+
+                    <TextView
+                        android:id="@+id/lowThresholdValue"
+                        android:layout_width="60dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="end"
+                        android:text="5 C"
+                        android:textColor="@color/primary_text"
+                        android:textSize="14sp" />
+
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSaveThresholds"
+                    style="@style/Widget.Material3.Button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/save_thresholds"
+                    android:textColor="@color/deep_dark"
+                    app:backgroundTint="@color/cyber_teal" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Scene threshold card -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/sceneThresholdCard"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            style="@style/Widget.ThermoGuard.Card"
+            app:layout_constraintTop_toBottomOf="@id/thresholdCard"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="12dp">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="场景阈值设置" android:textColor="@color/primary_text"
+                    android:textSize="16sp" android:fontFamily="sans-serif-medium"
+                    android:layout_marginBottom="8dp" />
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:paddingTop="4dp" android:paddingBottom="4dp">
+                    <TextView android:layout_width="60dp" android:layout_height="wrap_content"
+                        android:text="回家" android:textColor="@color/cyber_teal" android:textSize="14sp" />
+                    <TextView android:layout_width="30dp" android:layout_height="wrap_content"
+                        android:text="高" android:textColor="@color/secondary_text" android:textSize="11sp" />
+                    <android.widget.EditText android:id="@+id/editHomeHigh"
+                        android:layout_width="50dp" android:layout_height="36dp"
+                        android:text="35" android:inputType="numberDecimal"
+                        android:textColor="@color/primary_text" android:background="@drawable/bg_chat_input"
+                        android:gravity="center" android:textSize="13sp" />
+                    <TextView android:layout_width="24dp" android:layout_height="wrap_content"
+                        android:text="低" android:textColor="@color/secondary_text" android:textSize="11sp"
+                        android:layout_marginStart="8dp" />
+                    <android.widget.EditText android:id="@+id/editHomeLow"
+                        android:layout_width="50dp" android:layout_height="36dp"
+                        android:text="5" android:inputType="numberDecimal|numberSigned"
+                        android:textColor="@color/primary_text" android:background="@drawable/bg_chat_input"
+                        android:gravity="center" android:textSize="13sp" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:paddingTop="4dp" android:paddingBottom="4dp">
+                    <TextView android:layout_width="60dp" android:layout_height="wrap_content"
+                        android:text="离家" android:textColor="@color/ice_blue" android:textSize="14sp" />
+                    <TextView android:layout_width="30dp" android:layout_height="wrap_content"
+                        android:text="高" android:textColor="@color/secondary_text" android:textSize="11sp" />
+                    <android.widget.EditText android:id="@+id/editAwayHigh"
+                        android:layout_width="50dp" android:layout_height="36dp"
+                        android:text="40" android:inputType="numberDecimal"
+                        android:textColor="@color/primary_text" android:background="@drawable/bg_chat_input"
+                        android:gravity="center" android:textSize="13sp" />
+                    <TextView android:layout_width="24dp" android:layout_height="wrap_content"
+                        android:text="低" android:textColor="@color/secondary_text" android:textSize="11sp"
+                        android:layout_marginStart="8dp" />
+                    <android.widget.EditText android:id="@+id/editAwayLow"
+                        android:layout_width="50dp" android:layout_height="36dp"
+                        android:text="-10" android:inputType="numberDecimal|numberSigned"
+                        android:textColor="@color/primary_text" android:background="@drawable/bg_chat_input"
+                        android:gravity="center" android:textSize="13sp" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:paddingTop="4dp" android:paddingBottom="4dp">
+                    <TextView android:layout_width="60dp" android:layout_height="wrap_content"
+                        android:text="睡眠" android:textColor="@color/status_online" android:textSize="14sp" />
+                    <TextView android:layout_width="30dp" android:layout_height="wrap_content"
+                        android:text="高" android:textColor="@color/secondary_text" android:textSize="11sp" />
+                    <android.widget.EditText android:id="@+id/editSleepHigh"
+                        android:layout_width="50dp" android:layout_height="36dp"
+                        android:text="28" android:inputType="numberDecimal"
+                        android:textColor="@color/primary_text" android:background="@drawable/bg_chat_input"
+                        android:gravity="center" android:textSize="13sp" />
+                    <TextView android:layout_width="24dp" android:layout_height="wrap_content"
+                        android:text="低" android:textColor="@color/secondary_text" android:textSize="11sp"
+                        android:layout_marginStart="8dp" />
+                    <android.widget.EditText android:id="@+id/editSleepLow"
+                        android:layout_width="50dp" android:layout_height="36dp"
+                        android:text="10" android:inputType="numberDecimal"
+                        android:textColor="@color/primary_text" android:background="@drawable/bg_chat_input"
+                        android:gravity="center" android:textSize="13sp" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:paddingTop="4dp" android:paddingBottom="4dp">
+                    <TextView android:layout_width="60dp" android:layout_height="wrap_content"
+                        android:text="节能" android:textColor="@color/alert_orange" android:textSize="14sp" />
+                    <TextView android:layout_width="30dp" android:layout_height="wrap_content"
+                        android:text="高" android:textColor="@color/secondary_text" android:textSize="11sp" />
+                    <android.widget.EditText android:id="@+id/editEcoHigh"
+                        android:layout_width="50dp" android:layout_height="36dp"
+                        android:text="38" android:inputType="numberDecimal"
+                        android:textColor="@color/primary_text" android:background="@drawable/bg_chat_input"
+                        android:gravity="center" android:textSize="13sp" />
+                    <TextView android:layout_width="24dp" android:layout_height="wrap_content"
+                        android:text="低" android:textColor="@color/secondary_text" android:textSize="11sp"
+                        android:layout_marginStart="8dp" />
+                    <android.widget.EditText android:id="@+id/editEcoLow"
+                        android:layout_width="50dp" android:layout_height="36dp"
+                        android:text="2" android:inputType="numberDecimal|numberSigned"
+                        android:textColor="@color/primary_text" android:background="@drawable/bg_chat_input"
+                        android:gravity="center" android:textSize="13sp" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSaveSceneThresholds"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" android:text="保存场景阈值"
+                    android:textColor="@color/cyber_teal" android:textSize="12sp" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/alertSettingsCard"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            style="@style/Widget.ThermoGuard.Card"
+            app:layout_constraintTop_toBottomOf="@id/sceneThresholdCard"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/alert_preferences"
+                    android:textColor="@color/primary_text"
+                    android:textSize="16sp"
+                    android:fontFamily="sans-serif-medium" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/auto_refresh"
+                        android:textColor="@color/primary_text"
+                        android:textSize="14sp" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchAutoRefresh"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/vibration"
+                        android:textColor="@color/primary_text"
+                        android:textSize="14sp" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchVibrate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/alert_sound"
+                        android:textColor="@color/primary_text"
+                        android:textSize="14sp" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchSound"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                </LinearLayout>
+
+                <!-- DND Settings -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="免打扰设置"
+                    android:textColor="@color/primary_text"
+                    android:textSize="15sp"
+                    android:fontFamily="sans-serif-medium" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="开启免打扰 (22:00-07:00)"
+                        android:textColor="@color/primary_text"
+                        android:textSize="13sp" />
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchDnd"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <!-- Push channels -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="多渠道推送"
+                    android:textColor="@color/primary_text"
+                    android:textSize="15sp"
+                    android:fontFamily="sans-serif-medium" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="短信推送"
+                        android:textColor="@color/primary_text"
+                        android:textSize="13sp" />
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchSms"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="微信推送"
+                        android:textColor="@color/primary_text"
+                        android:textSize="13sp" />
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchWechat"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/aboutCard"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="32dp"
+            style="@style/Widget.ThermoGuard.Card"
+            app:layout_constraintTop_toBottomOf="@id/alertSettingsCard"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/about_title"
+                    android:textColor="@color/primary_text"
+                    android:textSize="16sp"
+                    android:fontFamily="sans-serif-medium" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/about_version"
+                    android:textColor="@color/secondary_text"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/about_desc"
+                    android:textColor="@color/secondary_text"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="版本日志"
+                    android:textColor="@color/primary_text"
+                    android:textSize="14sp"
+                    android:fontFamily="sans-serif-medium" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="v1.0.0 (2026-05-11)\n• 实时温度监控\n• 智能告警系统\n• 历史数据分析\n• AI 温控助手\n• 场景联动模式"
+                    android:textColor="@color/secondary_text"
+                    android:textSize="11sp"
+                    android:lineSpacingExtra="2dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnUserCenter"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="用户中心"
+                    android:textColor="@color/cyber_teal"
+                    android:textSize="13sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFeedback"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="反馈建议"
+                    android:textColor="@color/secondary_text"
+                    android:textSize="13sp" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
