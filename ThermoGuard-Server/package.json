@@ -1,0 +1,27 @@
+{
+  "name": "thermoguard-server",
+  "version": "2.0.0",
+  "description": "ThermoGuard 智能温控监控系统 - 服务端",
+  "main": "server-mysql.js",
+  "scripts": {
+    "start": "node server-sqlite.js",
+    "start-mysql": "node server-mysql.js",
+    "dev": "node server-sqlite.js",
+    "populate": "node populate-data.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.0",
+    "express-rate-limit": "^8.5.2",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.10.1",
+    "mysql2": "^3.22.3",
+    "sql.js": "^1.14.1"
+  }
+}

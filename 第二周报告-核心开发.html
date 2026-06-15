@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第二周报告：核心开发阶段 - ThermoGuard</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "SimHei", "Songti SC", serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333;
+    background: #fff;
+    padding: 2cm;
+    max-width: 210mm;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 18px;
+    color: #1a1a1a;
+    border-bottom: 2px solid #28a745;
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+  h2 {
+    font-size: 16px;
+    color: #222;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    padding-left: 8px;
+    border-left: 4px solid #28a745;
+  }
+  h3 {
+    font-size: 14px;
+    color: #333;
+    margin-top: 18px;
+    margin-bottom: 8px;
+  }
+  h4 {
+    font-size: 13px;
+    color: #444;
+    margin-top: 12px;
+    margin-bottom: 6px;
+  }
+  p { margin-bottom: 8px; }
+  ul, ol {
+    padding-left: 22px;
+    margin-bottom: 10px;
+  }
+  li { margin-bottom: 4px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 12px;
+  }
+  th, td {
+    border: 1px solid #ddd;
+    padding: 6px 8px;
+    text-align: left;
+  }
+  th {
+    background: #f5f5f5;
+    font-weight: bold;
+    color: #333;
+  }
+  tr:nth-child(even) td { background: #fafafa; }
+  code {
+    font-family: "Consolas", "Monaco", monospace;
+    font-size: 12px;
+    background: #f5f5f5;
+    padding: 2px 4px;
+    border-radius: 3px;
+    color: #c7254e;
+  }
+  pre {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    padding: 12px;
+    margin: 10px 0;
+    font-family: "Consolas", "Monaco", monospace;
+    font-size: 11px;
+    overflow-x: auto;
+  }
+  blockquote {
+    border-left: 3px solid #28a745;
+    background: #f8f9fa;
+    padding: 10px 15px;
+    margin: 10px 0;
+    font-style: italic;
+    color: #555;
+  }
+  hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 20px 0;
+  }
+  .status-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 4px;
+  }
+  .status-done { background: #d4edda; color: #155724; }
+  .status-progress { background: #fff3cd; color: #856404; }
+  .highlight-box {
+    background: #e8f5e9;
+    border: 1px solid #c8e6c9;
+    padding: 10px;
+    margin: 10px 0;
+  }
+  .image-container {
+    text-align: center;
+    margin: 15px 0;
+  }
+  .image-container img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #ddd;
+  }
+  .image-caption {
+    font-size: 11px;
+    color: #666;
+    margin-top: 6px;
+  }
+  .progress-bar {
+    height: 20px;
+    background: #e9ecef;
+    border-radius: 4px;
+    margin: 8px 0;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: #28a745;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+  }
+  .feature-card {
+    background: #fafafa;
+    padding: 10px;
+    margin: 8px 0;
+    border-left: 3px solid #28a745;
+  }
+  @media print {
+    body { padding: 1cm; max-width: 100%; }
+    h1 { font-size: 16px; }
+    h2 { font-size: 14px; }
+    table { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>第二周报告：核心开发阶段 <span class="status-badge status-progress">进行中</span></h1>
+<p style="text-align: center; color: #666; font-size: 12px;">报告周期：第 4-7 天 | 团队：温控卫士 | 提交日期：2026-05-15</p>
+
+<hr>
+
+<h2>一、整体进度概览</h2>
+
+<p><strong>整体完成度：70%</strong></p>
+
+<table>
+  <thead><tr><th>平台</th><th>负责人</th><th>计划功能数</th><th>已完成</th><th>完成率</th></tr></thead>
+  <tbody>
+    <tr><td>Android原生</td><td>张顺</td><td>8</td><td>6</td><td>75%</td></tr>
+    <tr><td>后端服务</td><td>张顺</td><td>6</td><td>5</td><td>83%</td></tr>
+    <tr><td>Uniapp</td><td>—</td><td>4</td><td>1</td><td>25%</td></tr>
+  </tbody>
+</table>
+
+<h3>进度可视化</h3>
+<p>Android:</p>
+<div class="progress-bar"><div class="progress-fill" style="width: 75%;">75%</div></div>
+<p>后端:</p>
+<div class="progress-bar"><div class="progress-fill" style="width: 83%;">83%</div></div>
+<p>Uniapp:</p>
+<div class="progress-bar"><div class="progress-fill" style="width: 25%;">25%</div></div>
+
+<hr>
+
+<h2>二、第四天：仪表盘与传感器展示</h2>
+
+<h3>2.1 仪表盘主页</h3>
+<div class="image-container">
+  <img src="../新建文件夹/主页信息.png" alt="仪表盘主页">
+  <p class="image-caption">图2.1 仪表盘主页 - 实时温度监控界面</p>
+</div>
+
+<div class="feature-card">
+  <strong>已完成功能：</strong>
+  <ul>
+    <li>自定义ThermometerView温度计控件：Canvas绘制，-20°C~80°C范围</li>
+    <li>4张传感器卡片水平滚动展示：客厅、卧室、厨房、仓库</li>
+    <li>实时温度ScrollCounterView数字滚动动画</li>
+    <li>SparkLineView迷你趋势图</li>
+  </ul>
+</div>
+
+<h3>2.2 传感器卡片</h3>
+<ul>
+  <li>4个传感器：客厅(26°C)、卧室(24°C)、厨房(30°C)、仓库(20°C)</li>
+  <li>温度模拟：正弦波+随机游走模拟真实温度变化</li>
+  <li>告警尖峰：厨房5%概率触发高温尖峰</li>
+  <li>状态显示：MaterialCardView + ViewBinding</li>
+</ul>
+
+<h3>2.3 场景模式</h3>
+<table>
+  <thead><tr><th>场景</th><th>高温阈值</th><th>低温阈值</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>回家</td><td>35°C</td><td>5°C</td><td>标准监控</td></tr>
+    <tr><td>离家</td><td>40°C</td><td>-10°C</td><td>放宽范围，节能</td></tr>
+    <tr><td>睡眠</td><td>28°C</td><td>10°C</td><td>收紧阈值，静音</td></tr>
+    <tr><td>节能</td><td>38°C</td><td>2°C</td><td>宽范围，减少能耗</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>三、第五天：告警系统与AI助手</h2>
+
+<h3>3.1 告警系统</h3>
+<div class="image-container">
+  <img src="../新建文件夹/告警中心.png" alt="告警中心">
+  <p class="image-caption">图3.1 告警中心 - 三级分级告警展示</p>
+</div>
+
+<h4>告警等级设计</h4>
+<table>
+  <thead><tr><th>等级</th><th>触发条件</th></tr></thead>
+  <tbody>
+    <tr><td>WARNING（预警）</td><td>超阈值90%</td></tr>
+    <tr><td>CRITICAL（严重）</td><td>超阈值100%</td></tr>
+    <tr><td>EMERGENCY（紧急）</td><td>超阈值110%</td></tr>
+  </tbody>
+</table>
+
+<div class="highlight-box">
+  <strong>核心特性：</strong>
+  <ul>
+    <li>AlertLevelCalculator：统一告警等级计算，支持高温和低温两个方向</li>
+    <li>去重机制：同传感器2分钟内不重复告警</li>
+    <li>DND免打扰：22:00-07:00自动静音</li>
+  </ul>
+</div>
+
+<h3>3.2 程序化蜂鸣报警声（技术亮点）</h3>
+<div class="feature-card">
+  <strong>AlertSoundPlayer 实现原理：</strong>
+  <ul>
+    <li>实现方式：Android AudioTrack流模式，PCM 16bit/44100Hz</li>
+    <li>频率：800Hz正弦波</li>
+    <li>蜂鸣模式：200ms蜂鸣 → 200ms静音 → 循环，30秒自动停止</li>
+    <li>技术亮点：无需任何音频资源文件，纯代码生成蜂鸣声</li>
+  </ul>
+</div>
+
+<h3>3.3 AI温控助手</h3>
+<div class="image-container">
+  <img src="../新建文件夹/智能温控助手.png" alt="AI助手">
+  <p class="image-caption">图3.3 AI温控助手 - DeepSeek大模型对话界面</p>
+</div>
+
+<ul>
+  <li>API对接：Retrofit对接DeepSeek API</li>
+  <li>端点：<code>https://api.deepseek.com/v1/chat/completions</code></li>
+  <li>上下文注入：实时传感器数据注入System Prompt</li>
+</ul>
+
+<hr>
+
+<h2>四、第六天：设置页面与用户中心</h2>
+
+<h3>4.1 设置页面</h3>
+<div class="image-container">
+  <img src="../新建文件夹/设置部分.png" alt="设置页面">
+  <p class="image-caption">图4.1 设置页面 - 阈值配置与告警偏好</p>
+</div>
+
+<ul>
+  <li>全局阈值设置：高温/低温双滑块，范围20-60°C / -10-20°C</li>
+  <li>保存机制：同时写入Room数据库和SharedPreferences</li>
+  <li>告警偏好：声音开关、震动开关、DND免打扰时段</li>
+</ul>
+
+<h3>4.2 历史数据页面</h3>
+<div class="image-container">
+  <img src="../新建文件夹/历史数据.png" alt="历史数据">
+  <p class="image-caption">图4.2 历史数据 - 温度曲线与统计分析</p>
+</div>
+
+<ul>
+  <li>时间范围：今日/本周/本月 三个维度</li>
+  <li>统计概览：最高温度、最低温度、平均温度、数据点数</li>
+  <li>温度曲线：Canvas绘制折线图，按传感器筛选</li>
+</ul>
+
+<h3>4.3 用户中心</h3>
+<ul>
+  <li>创建共享组：输入组名 → 生成6位邀请码 → 自动复制到剪贴板</li>
+  <li>加入共享组：输入邀请码 → 加入成功</li>
+  <li>退出登录：清除认证token返回登录页</li>
+</ul>
+
+<hr>
+
+<h2>五、第七天：数据同步与服务器</h2>
+
+<h3>5.1 服务端架构</h3>
+<ul>
+  <li>数据库选型：SQLite文件数据库（sql.js纯JS实现）</li>
+  <li>部署优势：零配置部署，一个文件存储所有数据</li>
+  <li>认证方式：JWT + bcrypt，7天有效期</li>
+</ul>
+
+<h3>5.2 后端API完成情况</h3>
+<table>
+  <thead><tr><th>API路径</th><th>方法</th><th>功能说明</th><th>状态</th></tr></thead>
+  <tbody>
+    <tr><td>/api/auth/register</td><td>POST</td><td>用户注册</td><td><span class="status-badge status-done">✅</span></td></tr>
+    <tr><td>/api/auth/login</td><td>POST</td><td>用户登录</td><td><span class="status-badge status-done">✅</span></td></tr>
+    <tr><td>/api/sensors</td><td>GET/POST</td><td>传感器列表/创建</td><td><span class="status-badge status-done">✅</span></td></tr>
+    <tr><td>/api/temperature/batch</td><td>POST</td><td>批量上传温度</td><td><span class="status-badge status-done">✅</span></td></tr>
+    <tr><td>/api/temperature/history</td><td>GET</td><td>历史数据查询</td><td><span class="status-badge status-done">✅</span></td></tr>
+    <tr><td>/api/alerts/upload</td><td>POST</td><td>上传告警</td><td><span class="status-badge status-done">✅</span></td></tr>
+    <tr><td>/api/alerts</td><td>GET</td><td>查询告警</td><td><span class="status-badge status-done">✅</span></td></tr>
+    <tr><td>/api/ai/chat</td><td>POST</td><td>AI对话代理</td><td><span class="status-badge status-done">✅</span></td></tr>
+  </tbody>
+</table>
+
+<h3>5.3 Bug修复记录</h3>
+<table>
+  <thead><tr><th>Bug描述</th><th>根本原因</th><th>解决方案</th></tr></thead>
+  <tbody>
+    <tr><td>厨房传感器告警从不触发</td><td>判断用"Kitchen"但传感器名是中文"厨房"</td><td>改为"厨房".equals(name)</td></tr>
+    <tr><td>创建共享组崩溃</td><td>SQLite UNIQUE约束+Express未捕获async异常</td><td>try-catch包裹+降级Express 5→4</td></tr>
+    <tr><td>传感器关闭后消失</td><td>Dashboard只查询is_active=1的传感器</td><td>改为getAllSensors()</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>六、本周工作总结</h2>
+
+<div class="feature-card">
+  <strong>✅ 本周主要成果：</strong>
+  <ul>
+    <li>仪表盘主页开发完成，包含自定义温度计控件</li>
+    <li>4路传感器卡片展示完成，支持实时数据更新</li>
+    <li>三级告警系统完成，包含程序化蜂鸣声音</li>
+    <li>AI温控助手完成，接入DeepSeek API</li>
+    <li>服务端10个核心API完成</li>
+    <li>设置页面和用户中心完成</li>
+  </ul>
+</div>
+
+<div class="feature-card">
+  <strong>📅 下周计划：</strong>
+  <ul>
+    <li>完成共享组完整实现</li>
+    <li>完成数据同步功能</li>
+    <li>完成云端部署</li>
+    <li>完成登录流程重构</li>
+    <li>进行系统整合测试</li>
+  </ul>
+</div>
+
+<hr>
+
+<p style="text-align: center; color: #666; font-size: 12px;">第二周报告 | ThermoGuard 智能温控监控系统 | 团队：温控卫士</p>
+
+</body>
+</html>

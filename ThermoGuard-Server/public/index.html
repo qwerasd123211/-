@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ThermoGuard - 智能温控监控系统</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0D1117;
+            --card: #161B22;
+            --teal: #00D4AA;
+            --teal-dark: #00B894;
+            --red: #FF6B6B;
+            --orange: #FFA502;
+            --blue: #58A6FF;
+            --text: #E6EDF3;
+            --sub: #8B949E;
+            --border: #30363D;
+            --input-bg: #0D1117;
+        }
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* 登录页面 */
+        .login-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .login-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+        }
+        .login-box h1 {
+            color: var(--teal);
+            text-align: center;
+            margin-bottom: 8px;
+            font-size: 24px;
+        }
+        .login-box .subtitle {
+            text-align: center;
+            color: var(--sub);
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        /* 主布局 */
+        .app-layout {
+            display: none;
+            min-height: 100vh;
+        }
+        .header {
+            background: var(--card);
+            padding: 12px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header h1 {
+            color: var(--teal);
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .user-info {
+            color: var(--sub);
+            font-size: 14px;
+        }
+
+        /* 侧边栏 */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 56px;
+            bottom: 0;
+            width: 200px;
+            background: var(--card);
+            border-right: 1px solid var(--border);
+            padding: 16px 0;
+            overflow-y: auto;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: var(--sub);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+            gap: 10px;
+        }
+        .nav-item:hover {
+            background: rgba(0, 212, 170, 0.1);
+            color: var(--text);
+        }
+        .nav-item.active {
+            background: rgba(0, 212, 170, 0.15);
+            color: var(--teal);
+            border-right: 3px solid var(--teal);
+        }
+        .nav-icon {
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* 主内容区 */
+        .main-content {
+            margin-left: 200px;
+            margin-top: 56px;
+            padding: 24px;
+            min-height: calc(100vh - 56px);
+        }
+        .page { display: none; }
+        .page.active { display: block; }
+
+        /* 卡片 */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .card h2 {
+            color: var(--teal);
+            font-size: 16px;
+        }
+
+        /* 统计卡片 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .stat-label {
+            color: var(--sub);
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--teal);
+        }
+        .stat-unit {
+            font-size: 14px;
+            color: var(--sub);
+            margin-left: 4px;
+        }
+
+        /* 传感器卡片 */
+        .sensor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+        .sensor-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+        }
+        .sensor-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .sensor-location {
+            color: var(--sub);
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+        .sensor-temp {
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--teal);
+        }
+        .sensor-humidity {
+            color: var(--sub);
+            font-size: 14px;
+            margin-top: 4px;
+        }
+        .sensor-status {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--teal);
+        }
+        .sensor-status.alert { background: var(--red); }
+        .sensor-status.warning { background: var(--orange); }
+
+        /* 表单 */
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            color: var(--sub);
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 14px;
+            font-family: inherit;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--teal);
+        }
+
+        /* 按钮 */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .btn-primary {
+            background: var(--teal);
+            color: #000;
+        }
+        .btn-primary:hover {
+            background: var(--teal-dark);
+        }
+        .btn-danger {
+            background: var(--red);
+            color: #fff;
+        }
+        .btn-danger:hover {
+            opacity: 0.9;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        .btn-outline:hover {
+            border-color: var(--teal);
+            color: var(--teal);
+        }
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+        .btn-block {
+            width: 100%;
+        }
+
+        /* 表格 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+        th {
+            color: var(--sub);
+            font-weight: 500;
+            font-size: 13px;
+        }
+
+        /* 告警级别 */
+        .alert-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .alert-danger { background: rgba(255, 107, 107, 0.2); color: var(--red); }
+        .alert-warning { background: rgba(255, 165, 2, 0.2); color: var(--orange); }
+        .alert-info { background: rgba(88, 166, 255, 0.2); color: var(--blue); }
+
+        /* 图表容器 */
+        .chart-container {
+            width: 100%;
+            height: 300px;
+            background: var(--input-bg);
+            border-radius: 8px;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* AI 聊天 */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 160px);
+        }
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 0;
+        }
+        .chat-message {
+            margin-bottom: 16px;
+            display: flex;
+        }
+        .chat-message.user {
+            justify-content: flex-end;
+        }
+        .chat-bubble {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .chat-message.user .chat-bubble {
+            background: var(--teal);
+            color: #000;
+            border-bottom-right-radius: 4px;
+        }
+        .chat-message.ai .chat-bubble {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-bottom-left-radius: 4px;
+        }
+        .chat-input-area {
+            display: flex;
+            gap: 12px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+        .chat-input-area input {
+            flex: 1;
+        }
+
+        /* 天气卡片 */
+        .weather-card {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+        .weather-icon {
+            font-size: 64px;
+        }
+        .weather-info h3 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        .weather-temp {
+            font-size: 48px;
+            font-weight: bold;
+            color: var(--teal);
+        }
+        .weather-detail {
+            color: var(--sub);
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        /* 模态框 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .modal h2 {
+            color: var(--teal);
+            margin-bottom: 20px;
+        }
+
+        /* 状态指示器 */
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+        .status-dot.online { background: var(--teal); }
+        .status-dot.offline { background: var(--sub); }
+        .status-dot.alert { background: var(--red); }
+
+        /* Toast 提示 */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--card);
+            border: 1px solid var(--teal);
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-size: 14px;
+            z-index: 2000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* 加载动画 */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--sub);
+        }
+        .spinner {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 3px solid var(--border);
+            border-top-color: var(--teal);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 空状态 */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--sub);
+        }
+        .empty-state .icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .sensor-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 登录页面 -->
+    <div id="loginPage" class="login-page">
+        <div class="login-box">
+            <h1>🌡️ ThermoGuard</h1>
+            <p class="subtitle">智能温控监控系统</p>
+            <div class="form-group">
+                <label>用户名</label>
+                <input type="text" id="loginUsername" placeholder="请输入用户名" value="admin">
+            </div>
+            <div class="form-group">
+                <label>密码</label>
+                <input type="password" id="loginPassword" placeholder="请输入密码" value="admin123">
+            </div>
+            <button class="btn btn-primary btn-block" onclick="doLogin()">登 录</button>
+            <div style="text-align: center; margin-top: 16px;">
+                <a href="#" onclick="showRegister()" style="color: var(--teal); font-size: 14px;">没有账号？注册</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 注册页面 -->
+    <div id="registerPage" class="login-page" style="display: none;">
+        <div class="login-box">
+            <h1>📝 注册账号</h1>
+            <p class="subtitle">创建您的 ThermoGuard 账号</p>
+            <div class="form-group">
+                <label>用户名</label>
+                <input type="text" id="regUsername" placeholder="请输入用户名">
+            </div>
+            <div class="form-group">
+                <label>密码</label>
+                <input type="password" id="regPassword" placeholder="请输入密码（至少4位）">
+            </div>
+            <div class="form-group">
+                <label>确认密码</label>
+                <input type="password" id="regPasswordConfirm" placeholder="再次输入密码">
+            </div>
+            <button class="btn btn-primary btn-block" onclick="doRegister()">注 册</button>
+            <div style="text-align: center; margin-top: 16px;">
+                <a href="#" onclick="showLogin()" style="color: var(--teal); font-size: 14px;">已有账号？登录</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主应用 -->
+    <div id="appLayout" class="app-layout">
+        <!-- 顶部导航 -->
+        <div class="header">
+            <h1>🌡️ ThermoGuard</h1>
+            <div class="header-right">
+                <span class="user-info">
+                    <span class="status-dot online"></span>
+                    <span id="currentUser">admin</span>
+                </span>
+                <button class="btn btn-outline btn-sm" onclick="doLogout()">退出</button>
+            </div>
+        </div>
+
+        <!-- 侧边栏 -->
+        <div class="sidebar">
+            <div class="nav-item active" onclick="showPage('dashboard')">
+                <span class="nav-icon">📊</span>
+                <span>仪表盘</span>
+            </div>
+            <div class="nav-item" onclick="showPage('sensors')">
+                <span class="nav-icon">📡</span>
+                <span>传感器管理</span>
+            </div>
+            <div class="nav-item" onclick="showPage('history')">
+                <span class="nav-icon">📈</span>
+                <span>温度历史</span>
+            </div>
+            <div class="nav-item" onclick="showPage('alerts')">
+                <span class="nav-icon">🔔</span>
+                <span>告警中心</span>
+            </div>
+            <div class="nav-item" onclick="showPage('scenarios')">
+                <span class="nav-icon">🎬</span>
+                <span>场景管理</span>
+            </div>
+            <div class="nav-item" onclick="showPage('weather')">
+                <span class="nav-icon">🌤️</span>
+                <span>天气查询</span>
+            </div>
+            <div class="nav-item" onclick="showPage('ai')">
+                <span class="nav-icon">🤖</span>
+                <span>AI 助手</span>
+            </div>
+            <div class="nav-item" onclick="showPage('settings')">
+                <span class="nav-icon">⚙️</span>
+                <span>系统设置</span>
+            </div>
+        </div>
+
+        <!-- 主内容区 -->
+        <div class="main-content">
+            <!-- 仪表盘页面 -->
+            <div id="page-dashboard" class="page active">
+                <h2 style="margin-bottom: 20px;">仪表盘</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">活跃传感器</div>
+                        <div class="stat-value" id="statSensors">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">今日最高温</div>
+                        <div class="stat-value" id="statMaxTemp">-<span class="stat-unit">°C</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">活跃告警</div>
+                        <div class="stat-value" id="statAlerts" style="color: var(--red);">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">平均温度</div>
+                        <div class="stat-value" id="statAvgTemp">-<span class="stat-unit">°C</span></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>实时温度</h2>
+                        <button class="btn btn-outline btn-sm" onclick="loadDashboard()">刷新</button>
+                    </div>
+                    <div class="sensor-grid" id="sensorCards">
+                        <div class="loading"><span class="spinner"></span> 加载中...</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>最近告警</h2>
+                        <button class="btn btn-outline btn-sm" onclick="showPage('alerts')">查看全部</button>
+                    </div>
+                    <div id="recentAlerts">
+                        <div class="loading"><span class="spinner"></span> 加载中...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 传感器管理页面 -->
+            <div id="page-sensors" class="page">
+                <div class="card-header" style="margin-bottom: 20px;">
+                    <h2>传感器管理</h2>
+                    <button class="btn btn-primary" onclick="showAddSensor()">+ 添加传感器</button>
+                </div>
+                <div class="card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>名称</th>
+                                <th>位置</th>
+                                <th>高温阈值</th>
+                                <th>低温阈值</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sensorTableBody">
+                            <tr><td colspan="7" class="loading"><span class="spinner"></span> 加载中...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 温度历史页面 -->
+            <div id="page-history" class="page">
+                <h2 style="margin-bottom: 20px;">温度历史</h2>
+                <div class="card">
+                    <div class="card-header">
+                        <h2>历史数据</h2>
+                        <div style="display: flex; gap: 12px;">
+                            <select id="historySensor" style="width: 150px;">
+                                <option value="">全部传感器</option>
+                            </select>
+                            <input type="date" id="historyFrom" style="width: 150px;">
+                            <input type="date" id="historyTo" style="width: 150px;">
+                            <button class="btn btn-primary btn-sm" onclick="loadHistory()">查询</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="tempChart"></canvas>
+                    </div>
+                    <table style="margin-top: 20px;">
+                        <thead>
+                            <tr>
+                                <th>时间</th>
+                                <th>传感器</th>
+                                <th>温度</th>
+                                <th>湿度</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <tr><td colspan="4" class="loading"><span class="spinner"></span> 加载中...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 告警中心页面 -->
+            <div id="page-alerts" class="page">
+                <div class="card-header" style="margin-bottom: 20px;">
+                    <h2>告警中心</h2>
+                    <button class="btn btn-outline" onclick="handleAllAlerts()">全部已读</button>
+                </div>
+                <div class="card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>时间</th>
+                                <th>传感器</th>
+                                <th>级别</th>
+                                <th>类型</th>
+                                <th>当前温度</th>
+                                <th>阈值</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="alertTableBody">
+                            <tr><td colspan="8" class="loading"><span class="spinner"></span> 加载中...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 场景管理页面 -->
+            <div id="page-scenarios" class="page">
+                <h2 style="margin-bottom: 20px;">场景管理</h2>
+                <div class="sensor-grid" id="scenarioCards">
+                    <div class="loading"><span class="spinner"></span> 加载中...</div>
+                </div>
+            </div>
+
+            <!-- 天气查询页面 -->
+            <div id="page-weather" class="page">
+                <h2 style="margin-bottom: 20px;">天气查询</h2>
+                <div class="card">
+                    <div class="card-header">
+                        <h2>当前天气</h2>
+                        <div style="display: flex; gap: 12px;">
+                            <input type="text" id="weatherCity" placeholder="输入城市名称" style="width: 200px;" value="北京">
+                            <button class="btn btn-primary btn-sm" onclick="loadWeather()">查询</button>
+                        </div>
+                    </div>
+                    <div id="weatherResult">
+                        <div class="loading">输入城市名称查询天气</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI 助手页面 -->
+            <div id="page-ai" class="page">
+                <h2 style="margin-bottom: 20px;">AI 助手</h2>
+                <div class="card">
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="chat-message ai">
+                                <div class="chat-bubble">你好！我是 ThermoGuard AI 助手，可以帮你分析温度数据、解答问题。有什么可以帮你的？</div>
+                            </div>
+                        </div>
+                        <div class="chat-input-area">
+                            <input type="text" id="chatInput" placeholder="输入消息..." onkeypress="if(event.key==='Enter')sendChat()">
+                            <button class="btn btn-primary" onclick="sendChat()">发送</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 系统设置页面 -->
+            <div id="page-settings" class="page">
+                <h2 style="margin-bottom: 20px;">系统设置</h2>
+                <div class="card">
+                    <h2 style="margin-bottom: 16px;">修改密码</h2>
+                    <div class="form-group">
+                        <label>原密码</label>
+                        <input type="password" id="oldPassword" placeholder="请输入原密码">
+                    </div>
+                    <div class="form-group">
+                        <label>新密码</label>
+                        <input type="password" id="newPassword" placeholder="请输入新密码（至少4位）">
+                    </div>
+                    <div class="form-group">
+                        <label>确认新密码</label>
+                        <input type="password" id="newPasswordConfirm" placeholder="再次输入新密码">
+                    </div>
+                    <button class="btn btn-primary" onclick="changePassword()">修改密码</button>
+                </div>
+                <div class="card">
+                    <h2 style="margin-bottom: 16px;">数据维护</h2>
+                    <p style="color: var(--sub); margin-bottom: 16px;">清理 90 天前的历史数据</p>
+                    <button class="btn btn-danger" onclick="cleanupData()">清理旧数据</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加传感器模态框 -->
+    <div id="sensorModal" class="modal-overlay">
+        <div class="modal">
+            <h2 id="sensorModalTitle">添加传感器</h2>
+            <input type="hidden" id="sensorId">
+            <div class="form-group">
+                <label>传感器名称</label>
+                <input type="text" id="sensorName" placeholder="如：客厅温度计">
+            </div>
+            <div class="form-group">
+                <label>位置</label>
+                <input type="text" id="sensorLocation" placeholder="如：客厅">
+            </div>
+            <div class="form-group">
+                <label>高温阈值 (°C)</label>
+                <input type="number" id="sensorHighThreshold" value="35" step="0.1">
+            </div>
+            <div class="form-group">
+                <label>低温阈值 (°C)</label>
+                <input type="number" id="sensorLowThreshold" value="5" step="0.1">
+            </div>
+            <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px;">
+                <button class="btn btn-outline" onclick="closeModal('sensorModal')">取消</button>
+                <button class="btn btn-primary" onclick="saveSensor()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast 提示 -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // 全局状态
+        let token = localStorage.getItem('token') || '';
+        let currentUser = localStorage.getItem('username') || '';
+        let sensors = [];
+        let chatHistory = [];
+
+        // API 基础地址
+        const API_BASE = '';
+
+        // 工具函数
+        function showToast(message, duration = 3000) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), duration);
+        }
+
+        function formatDate(timestamp) {
+            if (!timestamp) return '-';
+            const date = new Date(timestamp);
+            return date.toLocaleString('zh-CN');
+        }
+
+        function formatTemp(temp) {
+            if (temp === null || temp === undefined) return '-';
+            return parseFloat(temp).toFixed(1);
+        }
+
+        async function api(url, options = {}) {
+            const headers = {
+                'Content-Type': 'application/json',
+                ...options.headers
+            };
+            if (token) {
+                headers['Authorization'] = `Bearer ${token}`;
+            }
+            const response = await fetch(API_BASE + url, {
+                ...options,
+                headers
+            });
+            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(data.error || '请求失败');
+            }
+            return data;
+        }
+
+        // 登录相关
+        function showLogin() {
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('registerPage').style.display = 'none';
+        }
+
+        function showRegister() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('registerPage').style.display = 'flex';
+        }
+
+        async function doLogin() {
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            if (!username || !password) {
+                showToast('请输入用户名和密码');
+                return;
+            }
+            try {
+                const data = await api('/api/auth/login', {
+                    method: 'POST',
+                    body: JSON.stringify({ username, password })
+                });
+                token = data.token;
+                currentUser = data.username;
+                localStorage.setItem('token', token);
+                localStorage.setItem('username', currentUser);
+                enterApp();
+            } catch (e) {
+                showToast(e.message);
+            }
+        }
+
+        async function doRegister() {
+            const username = document.getElementById('regUsername').value;
+            const password = document.getElementById('regPassword').value;
+            const confirm = document.getElementById('regPasswordConfirm').value;
+            if (!username || !password) {
+                showToast('请输入用户名和密码');
+                return;
+            }
+            if (password !== confirm) {
+                showToast('两次密码不一致');
+                return;
+            }
+            if (password.length < 4) {
+                showToast('密码至少4位');
+                return;
+            }
+            try {
+                const data = await api('/api/auth/register', {
+                    method: 'POST',
+                    body: JSON.stringify({ username, password })
+                });
+                token = data.token;
+                currentUser = data.username;
+                localStorage.setItem('token', token);
+                localStorage.setItem('username', currentUser);
+                showToast('注册成功');
+                enterApp();
+            } catch (e) {
+                showToast(e.message);
+            }
+        }
+
+        function doLogout() {
+            token = '';
+            currentUser = '';
+            localStorage.removeItem('token');
+            localStorage.removeItem('username');
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('registerPage').style.display = 'none';
+            document.getElementById('appLayout').style.display = 'none';
+        }
+
+        function enterApp() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('registerPage').style.display = 'none';
+            document.getElementById('appLayout').style.display = 'block';
+            document.getElementById('currentUser').textContent = currentUser;
+            loadDashboard();
+        }
+
+        // 页面导航
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById(`page-${page}`).classList.add('active');
+            event.currentTarget.classList.add('active');
+
+            switch (page) {
+                case 'dashboard': loadDashboard(); break;
+                case 'sensors': loadSensors(); break;
+                case 'history': loadHistory(); break;
+                case 'alerts': loadAlerts(); break;
+                case 'scenarios': loadScenarios(); break;
+                case 'weather': loadWeather(); break;
+            }
+        }
+
+        // 仪表盘
+        async function loadDashboard() {
+            try {
+                const [overview, latest] = await Promise.all([
+                    api('/api/statistics/overview'),
+                    api('/api/temperature/latest')
+                ]);
+
+                const data = overview.data;
+                document.getElementById('statSensors').textContent = data.sensorCount || 0;
+                document.getElementById('statMaxTemp').innerHTML = formatTemp(data.todayMaxTemp) + '<span class="stat-unit">°C</span>';
+                document.getElementById('statAlerts').textContent = data.activeAlerts || 0;
+
+                // 计算平均温度
+                if (latest.data && latest.data.length > 0) {
+                    const avg = latest.data.reduce((sum, r) => sum + r.temperature, 0) / latest.data.length;
+                    document.getElementById('statAvgTemp').innerHTML = formatTemp(avg) + '<span class="stat-unit">°C</span>';
+                }
+
+                // 渲染传感器卡片
+                const cardsHtml = (latest.data || []).map(s => `
+                    <div class="sensor-card">
+                        <div class="sensor-status ${s.temperature > 35 ? 'alert' : s.temperature < 5 ? 'warning' : ''}"></div>
+                        <div class="sensor-name">${s.sensor_name}</div>
+                        <div class="sensor-location">ID: ${s.sensor_id}</div>
+                        <div class="sensor-temp">${formatTemp(s.temperature)}°C</div>
+                        <div class="sensor-humidity">湿度: ${s.humidity ? s.humidity + '%' : '-'}</div>
+                    </div>
+                `).join('');
+                document.getElementById('sensorCards').innerHTML = cardsHtml || '<div class="empty-state"><div class="icon">📡</div><p>暂无传感器数据</p></div>';
+
+                // 最近告警
+                const alerts = await api('/api/alerts?limit=5');
+                const alertsHtml = (alerts.data || []).map(a => `
+                    <div style="display: flex; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border);">
+                        <span class="alert-badge ${a.alert_level === 'danger' ? 'alert-danger' : a.alert_level === 'warning' ? 'alert-warning' : 'alert-info'}" style="margin-right: 12px;">${a.alert_level}</span>
+                        <span style="flex: 1;">${a.sensor_name} - ${a.alert_type}</span>
+                        <span style="color: var(--sub); font-size: 13px;">${formatDate(a.created_at)}</span>
+                    </div>
+                `).join('');
+                document.getElementById('recentAlerts').innerHTML = alertsHtml || '<div class="empty-state"><div class="icon">✅</div><p>暂无告警</p></div>';
+
+            } catch (e) {
+                showToast('加载仪表盘失败: ' + e.message);
+            }
+        }
+
+        // 传感器管理
+        async function loadSensors() {
+            try {
+                const data = await api('/api/sensors');
+                sensors = data.data || [];
+                const html = sensors.map(s => `
+                    <tr>
+                        <td>${s.id}</td>
+                        <td>${s.sensor_name}</td>
+                        <td>${s.location || '-'}</td>
+                        <td>${s.high_threshold}°C</td>
+                        <td>${s.low_threshold}°C</td>
+                        <td><span class="status-dot ${s.is_active ? 'online' : 'offline'}"></span>${s.is_active ? '在线' : '离线'}</td>
+                        <td>
+                            <button class="btn btn-outline btn-sm" onclick="editSensor(${s.id})">编辑</button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteSensor(${s.id})">删除</button>
+                        </td>
+                    </tr>
+                `).join('');
+                document.getElementById('sensorTableBody').innerHTML = html || '<tr><td colspan="7" class="empty-state">暂无传感器</td></tr>';
+
+                // 更新历史页面的传感器选择器
+                const select = document.getElementById('historySensor');
+                select.innerHTML = '<option value="">全部传感器</option>' +
+                    sensors.map(s => `<option value="${s.id}">${s.sensor_name}</option>`).join('');
+            } catch (e) {
+                showToast('加载传感器失败: ' + e.message);
+            }
+        }
+
+        function showAddSensor() {
+            document.getElementById('sensorModalTitle').textContent = '添加传感器';
+            document.getElementById('sensorId').value = '';
+            document.getElementById('sensorName').value = '';
+            document.getElementById('sensorLocation').value = '';
+            document.getElementById('sensorHighThreshold').value = '35';
+            document.getElementById('sensorLowThreshold').value = '5';
+            document.getElementById('sensorModal').classList.add('active');
+        }
+
+        function editSensor(id) {
+            const sensor = sensors.find(s => s.id === id);
+            if (!sensor) return;
+            document.getElementById('sensorModalTitle').textContent = '编辑传感器';
+            document.getElementById('sensorId').value = sensor.id;
+            document.getElementById('sensorName').value = sensor.sensor_name;
+            document.getElementById('sensorLocation').value = sensor.location || '';
+            document.getElementById('sensorHighThreshold').value = sensor.high_threshold;
+            document.getElementById('sensorLowThreshold').value = sensor.low_threshold;
+            document.getElementById('sensorModal').classList.add('active');
+        }
+
+        async function saveSensor() {
+            const id = document.getElementById('sensorId').value;
+            const body = {
+                sensor_name: document.getElementById('sensorName').value,
+                location: document.getElementById('sensorLocation').value,
+                high_threshold: parseFloat(document.getElementById('sensorHighThreshold').value),
+                low_threshold: parseFloat(document.getElementById('sensorLowThreshold').value)
+            };
+            if (!body.sensor_name) {
+                showToast('请输入传感器名称');
+                return;
+            }
+            try {
+                if (id) {
+                    await api(`/api/sensors/${id}`, { method: 'PUT', body: JSON.stringify(body) });
+                    showToast('传感器已更新');
+                } else {
+                    await api('/api/sensors', { method: 'POST', body: JSON.stringify(body) });
+                    showToast('传感器已添加');
+                }
+                closeModal('sensorModal');
+                loadSensors();
+            } catch (e) {
+                showToast(e.message);
+            }
+        }
+
+        async function deleteSensor(id) {
+            if (!confirm('确定要删除这个传感器吗？')) return;
+            try {
+                await api(`/api/sensors/${id}`, { method: 'DELETE' });
+                showToast('传感器已删除');
+                loadSensors();
+            } catch (e) {
+                showToast(e.message);
+            }
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        // 温度历史
+        async function loadHistory() {
+            const sensorId = document.getElementById('historySensor').value;
+            const from = document.getElementById('historyFrom').value;
+            const to = document.getElementById('historyTo').value;
+
+            let url = '/api/temperature/history?limit=100';
+            if (sensorId) url += `&sensor_id=${sensorId}`;
+            if (from) url += `&from=${new Date(from).getTime()}`;
+            if (to) url += `&to=${new Date(to).getTime() + 86400000}`;
+
+            try {
+                const data = await api(url);
+                const html = (data.data || []).map(r => `
+                    <tr>
+                        <td>${formatDate(r.recorded_at)}</td>
+                        <td>${r.sensor_id}</td>
+                        <td style="color: var(--teal); font-weight: 600;">${formatTemp(r.temperature)}°C</td>
+                        <td>${r.humidity ? r.humidity + '%' : '-'}</td>
+                    </tr>
+                `).join('');
+                document.getElementById('historyTableBody').innerHTML = html || '<tr><td colspan="4" class="empty-state">暂无数据</td></tr>';
+
+                // 简单图表
+                drawChart(data.data || []);
+            } catch (e) {
+                showToast('加载历史数据失败: ' + e.message);
+            }
+        }
+
+        function drawChart(data) {
+            const canvas = document.getElementById('tempChart');
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.parentElement.clientWidth - 40;
+            canvas.height = 260;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (data.length === 0) {
+                ctx.fillStyle = '#8B949E';
+                ctx.font = '14px Microsoft YaHei';
+                ctx.textAlign = 'center';
+                ctx.fillText('暂无数据', canvas.width / 2, canvas.height / 2);
+                return;
+            }
+
+            const temps = data.map(d => d.temperature);
+            const min = Math.min(...temps) - 2;
+            const max = Math.max(...temps) + 2;
+            const range = max - min || 1;
+
+            const padding = { top: 20, right: 20, bottom: 40, left: 60 };
+            const chartWidth = canvas.width - padding.left - padding.right;
+            const chartHeight = canvas.height - padding.top - padding.bottom;
+
+            // 绘制网格
+            ctx.strokeStyle = '#30363D';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 4; i++) {
+                const y = padding.top + (chartHeight / 4) * i;
+                ctx.beginPath();
+                ctx.moveTo(padding.left, y);
+                ctx.lineTo(canvas.width - padding.right, y);
+                ctx.stroke();
+
+                ctx.fillStyle = '#8B949E';
+                ctx.font = '12px Microsoft YaHei';
+                ctx.textAlign = 'right';
+                ctx.fillText((max - (range / 4) * i).toFixed(1), padding.left - 10, y + 4);
+            }
+
+            // 绘制折线
+            ctx.strokeStyle = '#00D4AA';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            data.forEach((d, i) => {
+                const x = padding.left + (chartWidth / (data.length - 1)) * i;
+                const y = padding.top + chartHeight - ((d.temperature - min) / range) * chartHeight;
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+
+            // 绘制数据点
+            data.forEach((d, i) => {
+                const x = padding.left + (chartWidth / (data.length - 1)) * i;
+                const y = padding.top + chartHeight - ((d.temperature - min) / range) * chartHeight;
+                ctx.fillStyle = '#00D4AA';
+                ctx.beginPath();
+                ctx.arc(x, y, 4, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        }
+
+        // 告警管理
+        async function loadAlerts() {
+            try {
+                const data = await api('/api/alerts?limit=100');
+                const html = (data.data || []).map(a => `
+                    <tr>
+                        <td>${formatDate(a.created_at)}</td>
+                        <td>${a.sensor_name || a.sensor_id}</td>
+                        <td><span class="alert-badge ${a.alert_level === 'danger' ? 'alert-danger' : a.alert_level === 'warning' ? 'alert-warning' : 'alert-info'}">${a.alert_level}</span></td>
+                        <td>${a.alert_type}</td>
+                        <td>${formatTemp(a.current_temp)}°C</td>
+                        <td>${formatTemp(a.threshold_temp)}°C</td>
+                        <td>${a.is_handled ? '<span style="color: var(--teal);">已处理</span>' : '<span style="color: var(--red);">未处理</span>'}</td>
+                        <td>
+                            ${!a.is_handled ? `<button class="btn btn-outline btn-sm" onclick="handleAlert(${a.id})">处理</button>` : '-'}
+                        </td>
+                    </tr>
+                `).join('');
+                document.getElementById('alertTableBody').innerHTML = html || '<tr><td colspan="8" class="empty-state">暂无告警</td></tr>';
+            } catch (e) {
+                showToast('加载告警失败: ' + e.message);
+            }
+        }
+
+        async function handleAlert(id) {
+            try {
+                await api(`/api/alerts/${id}/handle`, { method: 'PUT' });
+                showToast('告警已处理');
+                loadAlerts();
+            } catch (e) {
+                showToast(e.message);
+            }
+        }
+
+        async function handleAllAlerts() {
+            try {
+                await api('/api/alerts/handle-all', { method: 'PUT' });
+                showToast('所有告警已处理');
+                loadAlerts();
+            } catch (e) {
+                showToast(e.message);
+            }
+        }
+
+        // 场景管理
+        async function loadScenarios() {
+            try {
+                const data = await api('/api/scenarios');
+                const html = (data.data || []).map(s => `
+                    <div class="sensor-card">
+                        <div class="sensor-name">${s.display_name}</div>
+                        <div class="sensor-location">标识: ${s.scenario_name}</div>
+                        <div style="margin-top: 16px;">
+                            <div style="color: var(--sub); font-size: 13px;">高温阈值: <span style="color: var(--red);">${s.high_threshold}°C</span></div>
+                            <div style="color: var(--sub); font-size: 13px; margin-top: 4px;">低温阈值: <span style="color: var(--blue);">${s.low_threshold}°C</span></div>
+                        </div>
+                        <div style="margin-top: 16px;">
+                            <span class="status-dot ${s.is_active ? 'online' : 'offline'}"></span>
+                            <span style="font-size: 13px; color: var(--sub);">${s.is_active ? '启用' : '禁用'}</span>
+                        </div>
+                    </div>
+                `).join('');
+                document.getElementById('scenarioCards').innerHTML = html || '<div class="empty-state"><div class="icon">🎬</div><p>暂无场景</p></div>';
+            } catch (e) {
+                showToast('加载场景失败: ' + e.message);
+            }
+        }
+
+        // 天气查询
+        async function loadWeather() {
+            const city = document.getElementById('weatherCity').value;
+            if (!city) {
+                showToast('请输入城市名称');
+                return;
+            }
+            try {
+                const data = await api(`/api/weather?city=${encodeURIComponent(city)}`);
+                const w = data.data;
+                if (w.error) {
+                    document.getElementById('weatherResult').innerHTML = `<div class="empty-state">${w.error}</div>`;
+                    return;
+                }
+                const icons = { '晴': '☀️', '少云': '🌤️', '多云': '☁️', '阴': '☁️', '雾': '🌫️', '小雨': '🌧️', '中雨': '🌧️', '大雨': '🌧️', '小雪': '❄️', '中雪': '❄️', '大雪': '❄️' };
+                const icon = icons[w.condition] || '🌡️';
+                document.getElementById('weatherResult').innerHTML = `
+                    <div class="weather-card">
+                        <div class="weather-icon">${icon}</div>
+                        <div class="weather-info">
+                            <h3>${w.city}</h3>
+                            <div class="weather-temp">${w.temperature}°C</div>
+                            <div class="weather-detail">${w.condition} | 风速: ${w.windSpeed} km/h</div>
+                        </div>
+                    </div>
+                `;
+            } catch (e) {
+                showToast('天气查询失败: ' + e.message);
+            }
+        }
+
+        // AI 助手
+        async function sendChat() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            // 添加用户消息
+            const messagesDiv = document.getElementById('chatMessages');
+            messagesDiv.innerHTML += `
+                <div class="chat-message user">
+                    <div class="chat-bubble">${message}</div>
+                </div>
+            `;
+            input.value = '';
+
+            // 添加加载提示
+            messagesDiv.innerHTML += `
+                <div class="chat-message ai" id="loadingMsg">
+                    <div class="chat-bubble"><span class="spinner"></span> 思考中...</div>
+                </div>
+            `;
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+            try {
+                chatHistory.push({ role: 'user', content: message });
+                const data = await api('/api/ai/chat', {
+                    method: 'POST',
+                    body: JSON.stringify({ messages: chatHistory })
+                });
+
+                // 移除加载提示
+                document.getElementById('loadingMsg')?.remove();
+
+                // 添加 AI 回复
+                const reply = data.reply;
+                chatHistory.push({ role: 'assistant', content: reply });
+                messagesDiv.innerHTML += `
+                    <div class="chat-message ai">
+                        <div class="chat-bubble">${reply}</div>
+                    </div>
+                `;
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            } catch (e) {
+                document.getElementById('loadingMsg')?.remove();
+                messagesDiv.innerHTML += `
+                    <div class="chat-message ai">
+                        <div class="chat-bubble" style="color: var(--red);">请求失败: ${e.message}</div>
+                    </div>
+                `;
+            }
+        }
+
+        // 修改密码
+        async function changePassword() {
+            const oldPwd = document.getElementById('oldPassword').value;
+            const newPwd = document.getElementById('newPassword').value;
+            const confirmPwd = document.getElementById('newPasswordConfirm').value;
+
+            if (!oldPwd || !newPwd) {
+                showToast('请填写所有字段');
+                return;
+            }
+            if (newPwd !== confirmPwd) {
+                showToast('两次新密码不一致');
+                return;
+            }
+            if (newPwd.length < 4) {
+                showToast('新密码至少4位');
+                return;
+            }
+
+            try {
+                await api('/api/auth/password', {
+                    method: 'PUT',
+                    body: JSON.stringify({ oldPassword: oldPwd, newPassword: newPwd })
+                });
+                showToast('密码修改成功');
+                document.getElementById('oldPassword').value = '';
+                document.getElementById('newPassword').value = '';
+                document.getElementById('newPasswordConfirm').value = '';
+            } catch (e) {
+                showToast(e.message);
+            }
+        }
+
+        // 数据清理
+        async function cleanupData() {
+            if (!confirm('确定要清理 90 天前的数据吗？此操作不可恢复。')) return;
+            try {
+                const data = await api('/api/maintenance/cleanup', {
+                    method: 'POST',
+                    body: JSON.stringify({})
+                });
+                showToast(`已清理 ${data.deletedRecords} 条记录`);
+            } catch (e) {
+                showToast(e.message);
+            }
+        }
+
+        // 初始化
+        window.onload = function() {
+            if (token) {
+                enterApp();
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam classAttributeIconSize 0
+
+' UI
+package "UI" #LightBlue {
+  class DashboardFragment {
+    setupRecyclerView()
+    observeData()
+    activateScene()
+  }
+  class LoginFragment {
+    doAuth()
+    navigateToDashboard()
+  }
+  class AlertFragment {
+    refresh()
+  }
+  class SettingsFragment {
+    saveThresholds()
+  }
+  class ChatFragment {
+    sendMessage()
+    showApiKeyDialog()
+  }
+  class UserCenterFragment {
+    showCreateGroupDialog()
+    showJoinGroupDialog()
+  }
+  class HistoryFragment
+  class ScenarioFragment
+}
+
+' ViewModel
+package "ViewModel" #LightGreen {
+  class DashboardViewModel {
+    getSensors()
+    getLiveReadings()
+    activateScenario()
+    setSensorActive()
+  }
+  class ChatViewModel {
+    sendMessage()
+    hasApiKey()
+  }
+  class AlertViewModel {
+    handleAlert()
+    handleAll()
+  }
+  class HistoryViewModel
+  class ScenarioViewModel
+}
+
+' Repository
+package "Repository" #LightPink {
+  class SensorRepository {
+    getAllSensors()
+    updateThresholds()
+    setActive()
+  }
+  class TemperatureRepository
+  class AlertRepository
+  class UserPreferencesRepository
+}
+
+' Data
+package "Data" #LightYellow {
+  package "Room" {
+    interface SensorConfigDao
+    interface TemperatureLogDao
+    interface AlertLogDao
+  }
+  class SharedPrefsManager {
+    getApiKey()
+    getServerUrl()
+    getDefaultHighThreshold()
+    isSoundAlerts()
+  }
+  class MockDataGenerator {
+    tick()
+    setOnAlertListener()
+  }
+  class SyncManager {
+    onLogin()
+    uploadReadings()
+  }
+  class ChatAssistantEngine {
+    sendMessage()
+  }
+}
+
+' Service
+package "Service" #Wheat {
+  class TempMonitorService {
+    startIfNeeded()
+  }
+  class AlertNotificationService {
+    show()
+    stopSound()
+  }
+  class AlertSoundPlayer {
+    start()
+    stop()
+  }
+}
+
+' Util
+package "Util" #LightGray {
+  class AlertLevelCalculator {
+    evaluate()
+  }
+  class Constants
+}
+
+' Relations
+DashboardFragment -down-> DashboardViewModel
+ChatFragment -down-> ChatViewModel
+AlertFragment -down-> AlertViewModel
+DashboardViewModel -down-> SensorRepository
+DashboardViewModel -down-> TemperatureRepository
+DashboardViewModel -down-> MockDataGenerator
+SettingsFragment -down-> UserPreferencesRepository
+LoginFragment -down-> SyncManager
+ChatViewModel -down-> ChatAssistantEngine
+TempMonitorService -down-> MockDataGenerator
+TempMonitorService -down-> AlertNotificationService
+AlertNotificationService -down-> AlertSoundPlayer
+
+@enduml

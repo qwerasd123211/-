@@ -1,0 +1,77 @@
+@startuml
+title ThermoGuard - MVVM 架构
+skinparam backgroundColor #FEFEFE
+skinparam componentStyle rectangle
+
+' ===== UI 层 =====
+rectangle "**UI 层 (Fragment/Activity)**\n用户交互、界面展示" <<ui>> as UI {
+  rectangle "LoginFragment" as FL
+  rectangle "DashboardFragment" as FD
+  rectangle "AlertFragment" as FA
+  rectangle "SettingsFragment" as FS
+  rectangle "ChatFragment" as FC
+  rectangle "UserCenterFragment" as FU
+  rectangle "HistoryFragment" as FH
+  rectangle "ScenarioFragment" as FSC
+}
+
+' ===== ViewModel 层 =====
+rectangle "**ViewModel 层**\n状态管理、业务逻辑" <<vm>> as VM {
+  rectangle "DashboardViewModel\n传感器/温度/场景" as VMD
+  rectangle "ChatViewModel\nAI对话" as VMC
+  rectangle "AlertViewModel\n告警管理" as VMA
+}
+
+' ===== Repository 层 =====
+rectangle "**Repository 层**\n数据源抽象" <<repo>> as REPO {
+  rectangle "SensorRepository" as RS
+  rectangle "TemperatureRepository" as RT
+  rectangle "AlertRepository" as RA
+  rectangle "UserPreferencesRepository" as RUP
+}
+
+' ===== Data 层 =====
+rectangle "**Data 层**" <<data>> as DATA {
+  rectangle "Room Database\n(SQLite 本地存储)" as DB {
+    rectangle "SensorConfigDao" as DAO1
+    rectangle "TemperatureLogDao" as DAO2
+    rectangle "AlertLogDao" as DAO3
+  }
+  rectangle "MockDataGenerator\n模拟温度数据" as MOCK
+  rectangle "SharedPrefsManager\n加密偏好设置" as SP
+  rectangle "SyncManager\nHTTP API 同步" as SYNC
+  rectangle "ChatAssistantEngine\nDeepSeek AI" as AI
+}
+
+' ===== 外部服务 =====
+rectangle "**外部服务**" <<ext>> as EXT {
+  rectangle "ThermoGuard\n云服务器" as SRV
+  rectangle "DeepSeek API" as DK
+  rectangle "Open-Meteo\n天气 API" as WX
+}
+
+' ===== Service 层 =====
+rectangle "**后台服务**" as SVC {
+  rectangle "TempMonitorService\n前台服务 / 持续监测" as TMS
+  rectangle "AlertNotificationService\n通知 + 蜂鸣" as ANS
+  rectangle "AlertSoundPlayer\nAudioTrack 蜂鸣" as ASP
+}
+
+' ===== 连接线 =====
+UI -down-> VM : LiveData 观察
+VM -down-> REPO : 调用
+REPO -down-> DATA : 数据读写
+
+FD --> MOCK : 驱动
+FD --> TMS : 启动
+TMS --> MOCK : 定时触发
+TMS --> ANS : 告警回调
+ANS --> ASP : 播放蜂鸣
+
+FL --> SYNC : 登录
+SYNC -right-> SRV : HTTP REST
+FC --> AI : 对话
+AI -right-> DK : HTTPS
+VM -right-> WX : 天气查询
+
+@enduml

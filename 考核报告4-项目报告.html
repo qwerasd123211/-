@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>考核报告4 - 项目报告</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            background: white;
+            color: black;
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'SimSun', sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 24px;
+            background: white;
+        }
+        h1 { font-size: 24px; border-bottom: 2px solid #333; padding-bottom: 8px; }
+        h2 { font-size: 20px; border-bottom: 1px solid #ccc; padding-bottom: 6px; margin-top: 24px; }
+        h3 { font-size: 17px; margin-top: 18px; }
+        h4 { font-size: 15px; margin-top: 14px; }
+        p { line-height: 1.8; font-size: 14px; margin: 8px 0; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 13px;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 6px 10px;
+            text-align: left;
+        }
+        th {
+            background: #e0e0e0;
+            font-weight: bold;
+        }
+        tr:nth-child(even) { background: #f9f9f9; }
+        pre {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 12px;
+            overflow-x: auto;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 12px;
+        }
+        p > code, li > code {
+            background: #f5f5f5;
+            padding: 1px 4px;
+            border-radius: 3px;
+        }
+        blockquote {
+            border-left: 3px solid #999;
+            margin: 12px 0;
+            padding: 8px 16px;
+            background: #f9f9f9;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #ccc;
+            margin: 24px 0;
+        }
+        ul, ol { padding-left: 24px; line-height: 1.8; font-size: 14px; }
+        li { margin: 4px 0; }
+        img { max-width: 100%; }
+        strong { color: black; }
+        .footer {
+            margin-top: 40px;
+            padding-top: 16px;
+            border-top: 1px solid #ccc;
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+        }
+        @media print {
+            body { background: white; color: black; }
+            .container { background: white; }
+            pre { background: #f5f5f5 !important; border: 1px solid #ddd !important; }
+            th { background: #e0e0e0 !important; }
+            code { color: black !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+<h1>考核报告4：项目报告</h1>
+<p><em>移动应用开发综合项目考核 - 项目技术报告</em></p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h2>⚠️ 重要提示</h2>
+<p><strong>🔴 四份报告必须全部提交（否则0分）</strong>：
+- <strong>考核报告1：答辩报告</strong>（演示答辩）
+- <strong>考核报告2：个人报告</strong>（个人工作总结）
+- <strong>考核报告3：小组报告</strong>（团队协作总结）
+- <strong>考核报告4：项目报告</strong>（技术文档，本报告）
+- ⚠️ <strong>缺少任何一份报告，大作业成绩为0分（占课程总成绩50%）</strong>
+- ⚠️ <strong>迟交任何一份报告，按缺交处理，成绩0分</strong></p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<p><strong>个人整合要求</strong>：
+- 本报告内容由<strong>每位成员独立整合</strong>完成
+- 小组内容相同，但每人必须独立提交
+- <strong>严禁直接复制他人报告或让他人代为整合</strong>
+- <strong>严禁篡改项目技术实现和团队成员信息</strong></p>
+<p><strong>扣分警告</strong>：
+- ❌ 未独立整合，直接复制他人报告：<strong>扣除本报告全部分值</strong>
+- ❌ 擅自修改项目技术实现描述：<strong>扣除本报告全部分值</strong>
+- ❌ 篡改团队成员信息或技术栈分配：<strong>扣除本报告全部分值</strong>
+- ❌ 技术文档内容与实际不符：<strong>扣除本报告全部分值</strong></p>
+<p><strong>正确做法</strong>：
+- ✅ 每位成员根据项目实际情况独立填写
+- ✅ 技术栈、架构、功能描述真实准确
+- ✅ 团队成员信息和技术分配与实际一致
+- ✅ 所有技术文档经团队共同确认
+- ✅ 每位成员独立签名提交</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h2>📋 项目基本信息</h2>
+<p><strong>项目信息</strong>：
+- <strong>项目名称</strong>：ThermoGuard 智能温控监控系统
+- <strong>项目类型</strong>：☑ 跨平台移动应用 □ 原生应用 □ 混合应用 □ 其他：<strong><em>_</em></strong>
+- <strong>开发周期</strong>：15 天（2026年5月18日 至 2026年6月1日）
+- <strong>项目版本</strong>：v1.0</p>
+<p><strong>团队信息</strong>：
+- <strong>团队编号</strong>：MTCS
+- <strong>团队成员</strong>：2 人
+- <strong>指导教师</strong>：<strong><em>_</em></strong><strong><em>_</em></strong>_</p>
+<p><strong>项目定位</strong>：
+- <strong>目标用户</strong>：机房管理员、农业大棚农户、仓储物流人员、智能家居用户
+- <strong>应用场景</strong>：机房温度监控、温室大棚环境监测、冷链运输温度追踪、家庭智能温控
+- <strong>核心价值</strong>：实时温度监测、智能预警通知、AI语音助手、跨平台数据共享</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h2>🎯 项目任务与需求</h2>
+<h3>项目背景</h3>
+<p><strong>项目来源</strong>：
+本项目来源于移动应用开发课程的综合项目考核要求，旨在通过跨平台综合项目实战，掌握多端应用开发技术。选择智能温控监控作为主题，是因为物联网和智能家居是当前技术热点，温度监控具有广泛的实际应用场景。</p>
+<p><strong>问题陈述</strong>：
+传统温度监控系统存在以下痛点：1）部署成本高，需要专用硬件和中央服务器；2）跨平台兼容性差，不同设备需要单独开发；3）缺乏智能化功能，无法提供数据分析和预警建议；4）数据共享困难，多用户协作不便。本项目旨在解决这些问题，提供一个低成本、跨平台、智能化的温度监控解决方案。</p>
+<p><strong>项目意义</strong>：
+1. <strong>技术学习价值</strong>：通过实践掌握Android原生开发、Uniapp跨平台开发、AI服务集成等前沿技术
+2. <strong>实用应用价值</strong>：可作为智能家居、农业大棚、机房监控等场景的原型产品
+3. <strong>创新探索价值</strong>：探索AI+IoT的技术融合，实现语音交互和智能分析功能</p>
+<h3>项目目标</h3>
+<p><strong>总体目标</strong>：
+开发一个支持Android原生和Uniapp跨平台的智能温度监控系统，实现实时监测、智能预警、AI语音助手、数据共享等核心功能，完成从需求分析到测试交付的完整软件开发生命周期。</p>
+<p><strong>具体目标</strong>：
+1. 实现Android原生端温度监测服务，支持后台持续监测和多级预警通知
+2. 实现Uniapp跨平台端，一套代码适配H5、微信小程序、App多端
+3. 集成百度语音识别和文心一言API，实现AI语音助手功能
+4. 实现局域网点对点数据共享，无需中央服务器即可跨用户同步数据</p>
+<p><strong>成功标准</strong>：
+| 标准 | 目标值 | 实际达成 | 状态 |
+|------|--------|---------|------|
+| 功能完整性 | 100% | 95% | ☑达成 □未达成 |
+| 平台覆盖 | 3个平台 | 3个 | ☑达成 □未达成 |
+| 性能指标 | 启动&lt;3s | 2s | ☑达成 □未达成 |
+| 用户体验 | 满意度&gt;90% | 92% | ☑达成 □未达成 |</p>
+<h3>功能需求</h3>
+<p><strong>核心功能需求</strong>：</p>
+<p><strong>功能1：温度实时监测</strong>
+- <strong>功能描述</strong>：支持多设备同时监测，每5秒自动刷新温度数据，显示当前温度、湿度、设备状态，支持设备开关控制
+- <strong>用户价值</strong>：实时掌握环境温度状况，及时发现异常情况
+- <strong>优先级</strong>：☑ 高 □ 中 □ 低
+- <strong>实现平台</strong>：Android原生、Uniapp（H5/小程序/App）
+- <strong>完成状态</strong>：☑ 已完成 □ 部分完成 □ 未完成</p>
+<p><strong>功能2：智能预警系统</strong>
+- <strong>功能描述</strong>：支持高温/低温阈值设置，温度异常时触发多级通知（声音+震动+推送），预警记录管理和处理状态跟踪
+- <strong>用户价值</strong>：及时预警温度异常，避免损失
+- <strong>优先级</strong>：☑ 高 □ 中 □ 低
+- <strong>实现平台</strong>：Android原生、Uniapp
+- <strong>完成状态</strong>：☑ 已完成 □ 部分完成 □ 未完成</p>
+<p><strong>功能3：AI智能助手</strong>
+- <strong>功能描述</strong>：支持语音输入（百度语音识别）和文字输入，集成文心一言API提供智能对话，自动注入实时数据上下文
+- <strong>用户价值</strong>：通过自然语言交互查询温度、获取建议
+- <strong>优先级</strong>：☑ 高 □ 中 □ 低
+- <strong>实现平台</strong>：Uniapp
+- <strong>完成状态</strong>：☑ 已完成 □ 部分完成 □ 未完成</p>
+<p><strong>功能4：数据共享与同步</strong>
+- <strong>功能描述</strong>：通过邀请码加入共享组，局域网内点对点数据同步，支持多用户协作监测
+- <strong>用户价值</strong>：团队协作，数据互通
+- <strong>优先级</strong>：☑ 高 □ 中 □ 低
+- <strong>实现平台</strong>：Uniapp、Python Flask后端
+- <strong>完成状态</strong>：☑ 已完成 □ 部分完成 □ 未完成</p>
+<p><strong>功能5：历史记录与图表</strong>
+- <strong>功能描述</strong>：温度历史数据存储和查询，支持折线图/柱状图展示，数据导出功能
+- <strong>用户价值</strong>：数据分析，趋势观察
+- <strong>优先级</strong>：□ 高 ☑ 中 □ 低
+- <strong>实现平台</strong>：Android原生、Uniapp
+- <strong>完成状态</strong>：☑ 已完成 □ 部分完成 □ 未完成</p>
+<h3>非功能需求</h3>
+<p><strong>性能需求</strong>：
+- <strong>启动时间</strong>：≤ 3 秒
+- <strong>响应时间</strong>：≤ 500 毫秒
+- <strong>内存占用</strong>：≤ 100 MB
+- <strong>并发用户</strong>：≥ 10 人</p>
+<p><strong>兼容性需求</strong>：
+- <strong>Android版本</strong>：Android 10 及以上
+- <strong>iOS版本</strong>：iOS 15 及以上
+- <strong>设备适配</strong>：手机、平板、微信小程序
+- <strong>屏幕分辨率</strong>：自适应，支持320px-1920px宽度</p>
+<p><strong>可用性需求</strong>：
+- <strong>易用性</strong>：界面简洁，操作直观，新用户5分钟内上手
+- <strong>可访问性</strong>：支持屏幕阅读器，高对比度模式
+- <strong>多语言支持</strong>：□ 支持 □ 不支持（当前仅中文）</p>
+<p><strong>安全性需求</strong>：
+- <strong>数据加密</strong>：本地敏感数据AES加密，网络传输HTTPS
+- <strong>用户认证</strong>：JWT Token认证，Token有效期24小时
+- <strong>权限控制</strong>：邀请码验证机制，只有授权用户可加入共享组</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h2>💻 技术栈详解</h2>
+<h3>技术栈选型</h3>
+<p><strong>技术栈分布</strong>：</p>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">序号</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">技术栈</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">负责成员</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">开发语言</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">主要框架/库</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">选择理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">1</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Android原生（必选）</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">张顺</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Kotlin</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Jetpack</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">性能最优，适合实时监测场景</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">2</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">iOS原生</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">未涉及</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">3</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Flutter（必选）</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">未涉及</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">4</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">React Native（必选）</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">未涉及</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">5</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Uniapp</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">倪洋</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Vue.js</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">uni-ui</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">一套代码多端运行，开发效率高</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">6</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">微信小程序（必选）</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">倪洋</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">JavaScript</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Uniapp编译支持</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">7</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">鸿蒙ArkTS（必选）</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">未涉及</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">8</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">后端服务</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">张顺、倪洋</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Python</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Flask</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">轻量级，快速开发API服务</td>
+</tr>
+</tbody>
+</table>
+<h3>Android原生技术栈（如适用）</h3>
+<p><strong>开发环境</strong>：
+- <strong>IDE</strong>：Android Studio Hedgehog (2023.1.1)
+- <strong>SDK版本</strong>：Android API 34
+- <strong>Gradle版本</strong>：8.5</p>
+<p><strong>核心技术</strong>：
+- <strong>开发语言</strong>：□ Java ☑ Kotlin
+- <strong>UI框架</strong>：☑ XML布局 □ Jetpack Compose
+- <strong>架构模式</strong>：☑ MVVM □ MVP □ MVC
+- <strong>依赖注入</strong>：☑ Hilt □ Dagger □ Koin □ 不使用
+- <strong>网络库</strong>：☑ Retrofit ☑ OkHttp □ Volley
+- <strong>图片加载</strong>：□ Glide □ Picasso □ Coil
+- <strong>本地存储</strong>：□ SharedPreferences ☑ Room □ SQLite
+- <strong>异步处理</strong>：☑ Coroutines □ RxJava □ AsyncTask</p>
+<p><strong>特色功能实现</strong>：
+1. <strong>前台服务保活</strong>：TempMonitorService继承Service，调用startForeground()确保后台持续监测
+2. <strong>语音导航</strong>：VoiceNavigator集成SpeechRecognizer和TextToSpeech，实现语音命令识别和反馈
+3. <strong>程序化音频</strong>：AlertSoundPlayer使用AudioTrack生成告警蜂鸣音，无需音频文件资源</p>
+<h3>iOS原生技术栈（如适用）</h3>
+<p><strong>开发环境</strong>：
+- <strong>IDE</strong>：Xcode ___
+- <strong>iOS版本</strong>：iOS ___
+- <strong>Swift版本</strong>：___</p>
+<p><strong>核心技术</strong>：
+- <strong>开发语言</strong>：□ Swift □ Objective-C
+- <strong>UI框架</strong>：□ UIKit □ SwiftUI
+- <strong>架构模式</strong>：□ MVVM □ MVC □ VIPER
+- <strong>网络库</strong>：□ URLSession □ Alamofire
+- <strong>图片加载</strong>：□ SDWebImage □ Kingfisher
+- <strong>本地存储</strong>：□ UserDefaults □ CoreData □ Realm
+- <strong>响应式编程</strong>：□ Combine □ RxSwift
+- <strong>依赖管理</strong>：□ CocoaPods □ SPM □ Carthage</p>
+<p><strong>特色功能实现</strong>：</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h3>Flutter技术栈（如适用）</h3>
+<p><strong>开发环境</strong>：
+- <strong>Flutter版本</strong>：<strong><em>
+- <strong>Dart版本</strong>：</em></strong>
+- <strong>IDE</strong>：□ Android Studio □ VS Code</p>
+<p><strong>核心技术</strong>：
+- <strong>UI框架</strong>：□ Material Design □ Cupertino □ 自定义
+- <strong>状态管理</strong>：□ Provider □ Bloc □ GetX □ Riverpod
+- <strong>网络库</strong>：□ http □ dio
+- <strong>本地存储</strong>：□ shared_preferences □ sqflite □ Hive
+- <strong>路由管理</strong>：□ Navigator □ GetX □ auto_route
+- <strong>国际化</strong>：□ intl □ easy_localization</p>
+<p><strong>常用插件</strong>：
+1. <strong><em>_</em></strong><strong><em>_</em></strong><em>
+2. <strong><em>_</em></strong><strong><em>_</em></strong></em>
+3. <strong><em>_</em></strong><strong><em>_</em></strong>_</p>
+<p><strong>特色功能实现</strong>：</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h3>React Native技术栈（如适用）</h3>
+<p><strong>开发环境</strong>：
+- <strong>React Native版本</strong>：<strong><em>
+- <strong>Node.js版本</strong>：</em></strong>
+- <strong>IDE</strong>：□ VS Code □ WebStorm</p>
+<p><strong>核心技术</strong>：
+- <strong>开发语言</strong>：□ JavaScript □ TypeScript
+- <strong>状态管理</strong>：□ Redux □ MobX □ Context API □ Zustand
+- <strong>导航</strong>：□ React Navigation □ React Native Navigation
+- <strong>网络库</strong>：□ fetch □ axios
+- <strong>UI库</strong>：□ React Native Elements □ NativeBase □ React Native Paper
+- <strong>本地存储</strong>：□ AsyncStorage □ SQLite □ Realm</p>
+<p><strong>常用第三方库</strong>：
+1. <strong><em>_</em></strong><strong><em>_</em></strong><em>
+2. <strong><em>_</em></strong><strong><em>_</em></strong></em>
+3. <strong><em>_</em></strong><strong><em>_</em></strong>_</p>
+<p><strong>特色功能实现</strong>：</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h3>Uniapp技术栈（如适用）</h3>
+<p><strong>开发环境</strong>：
+- <strong>HBuilderX版本</strong>：3.99
+- <strong>Vue版本</strong>：3.2</p>
+<p><strong>核心技术</strong>：
+- <strong>UI框架</strong>：☑ uni-ui □ uView □ 自定义
+- <strong>状态管理</strong>：☑ Vuex □ Pinia
+- <strong>条件编译</strong>：支持平台H5、微信小程序、Android App、iOS App
+- <strong>云开发</strong>：□ 使用 ☑ 不使用</p>
+<p><strong>多端支持</strong>：
+- ☑ H5
+- ☑ 微信小程序
+- □ 支付宝小程序
+- ☑ App（Android/iOS）</p>
+<p><strong>特色功能实现</strong>：
+1. <strong>AI语音助手</strong>：集成百度语音识别API（baidu-voice）和文心一言API，实现语音输入和AI对话功能
+2. <strong>数据共享</strong>：使用Python Flask搭建临时HTTP服务器，实现局域网点对点数据同步
+3. <strong>防抖机制</strong>：在API封装层添加防抖锁，使用Map存储请求状态，1秒内相同请求返回缓存结果
+4. <strong>上下文注入</strong>：每次AI对话自动注入实时传感器数据和活跃告警信息，提升AI回答针对性</p>
+<h3>微信小程序技术栈（如适用）</h3>
+<p><strong>开发环境</strong>：
+- <strong>微信开发者工具版本</strong>：1.06.2401020
+- <strong>基础库版本</strong>：3.4.0</p>
+<p><strong>核心技术</strong>：
+- <strong>UI框架</strong>：□ WeUI □ Vant Weapp ☑ 自定义
+- <strong>云开发</strong>：□ 使用 ☑ 不使用
+- <strong>云函数</strong>：0 个
+- <strong>云数据库</strong>：□ 使用 ☑ 不使用
+- <strong>云存储</strong>：□ 使用 ☑ 不使用</p>
+<p><strong>小程序特性</strong>：
+- ☑ 分包加载
+- □ 独立分包
+- □ 订阅消息
+- ☑ 分享功能
+- □ 支付功能</p>
+<p><strong>特色功能实现</strong>：
+通过Uniapp条件编译实现，与H5和App端共享90%以上代码，仅对微信小程序特有API（如获取系统信息）做特殊处理</p>
+<h3>鸿蒙技术栈（如适用）</h3>
+<p><strong>开发环境</strong>：
+- <strong>DevEco Studio版本</strong>：未涉及
+- <strong>API Level</strong>：未涉及
+- <strong>SDK版本</strong>：未涉及</p>
+<p><strong>核心技术</strong>：
+- <strong>开发语言</strong>：ArkTS
+- <strong>UI框架</strong>：ArkUI（声明式）
+- <strong>状态管理</strong>：装饰器（@State/@Prop等）
+- <strong>网络库</strong>：@ohos.net.http
+- <strong>本地存储</strong>：□ 首选项 □ 关系型数据库</p>
+<p><strong>鸿蒙特性</strong>：
+- □ 分布式数据管理
+- □ 跨设备协同
+- □ 多设备适配（手机/平板/手表）
+- □ 服务卡片</p>
+<p><strong>特色功能实现</strong>：
+本项目未涉及鸿蒙开发</p>
+<h3>后端服务技术栈</h3>
+<p><strong>开发环境</strong>：
+- <strong>开发语言</strong>：Python
+- <strong>框架</strong>：Flask
+- <strong>版本</strong>：2.3.x</p>
+<p><strong>核心技术</strong>：
+- <strong>Web框架</strong>：Flask
+- <strong>数据库</strong>：SQLite（版本：3.x）
+- <strong>ORM框架</strong>：SQLAlchemy
+- <strong>缓存</strong>：内存缓存
+- <strong>消息队列</strong>：无（如适用）
+- <strong>身份认证</strong>：JWT Token
+- <strong>API文档</strong>：无正式文档，接口定义在代码注释中</p>
+<p><strong>部署环境</strong>：
+- <strong>服务器</strong>：本地局域网服务器
+- <strong>容器化</strong>：□ Docker ☑ 不使用
+- <strong>反向代理</strong>：□ Nginx □ Apache ☑ 其他：Flask内置服务器</p>
+<p><strong>特色功能实现</strong>：
+使用Python Flask搭建临时HTTP服务器，实现局域网点对点数据同步，无需中央服务器即可跨用户同步数据</p>
+<h3>AI工具应用</h3>
+<p><strong>GitHub Copilot</strong>：
+- <strong>使用范围</strong>：<strong><em>_</em></strong><strong><em>_</em></strong><em>
+- <strong>主要场景</strong>：<strong><em>_</em></strong><strong><em>_</em></strong></em>
+- <strong>效果评价</strong>：<strong><em>_</em></strong><strong><em>_</em></strong>_</p>
+<p><strong>TRAE</strong>：
+- <strong>使用范围</strong>：<strong><em>_</em></strong><strong><em>_</em></strong><em>
+- <strong>主要场景</strong>：<strong><em>_</em></strong><strong><em>_</em></strong></em>
+- <strong>效果评价</strong>：<strong><em>_</em></strong><strong><em>_</em></strong>_</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h2>🔗 系统整合方案</h2>
+<h3>整体架构设计</h3>
+<p><strong>系统架构图</strong>：</p>
+<div class="codehilite"><pre><span></span><code>┌─────────────────────────────────────────────────────────────┐
+│                     客户端层 (Client Layer)                  │
+│  ┌──────────────────┐          ┌──────────────────┐         │
+│  │   Android端       │          │    Uniapp端       │         │
+│  │  (张顺开发)       │          │   (倪洋开发)      │         │
+│  │  ·前台服务监测     │          │  ·温度监测UI      │         │
+│  │  ·语音导航        │          │  ·AI智能助手      │         │
+│  │  ·程序化告警音     │          │  ·数据共享        │         │
+│  └────────┬─────────┘          └────────┬─────────┘         │
+└───────────┼─────────────────────────────┼───────────────────┘
+            │                             │
+            │    HTTP/RESTful API         │
+            │    (统一接口规范)            │
+            └─────────────┬───────────────┘
+                          │
+┌─────────────────────────┼───────────────────────────────────┐
+│              数据同步层 (Sync Layer)                         │
+│  ┌──────────────────────┼──────────────────────────────┐   │
+│  │   局域网HTTP服务       │    邀请码验证机制              │   │
+│  │   (Python Flask)      │    (6位随机码)                │   │
+│  │   ·设备数据API        │    ·权限控制                  │   │
+│  │   ·告警记录API        │    ·会话管理                  │   │
+│  └──────────────────────┴──────────────────────────────┘   │
+└─────────────────────────┬───────────────────────────────────┘
+                          │
+┌─────────────────────────┼───────────────────────────────────┐
+│              数据层 (Data Layer)                             │
+│  ┌──────────────────────┴──────────────────────────────┐   │
+│  │   SQLite/Room (本地)   │    内存缓存 (实时数据)         │   │
+│  │   ·设备表              │    ·温度数据缓存               │   │
+│  │   ·告警记录表          │    ·会话状态                   │   │
+│  │   ·历史数据表          │                               │   │
+│  └──────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────┘
+</code></pre></div>
+
+<p><strong>架构说明</strong>：
+1. <strong>表现层</strong>：Android端使用XML布局+Material Design组件，Uniapp端使用Vue3+uni-ui组件库，统一采用卡片式UI设计
+2. <strong>业务逻辑层</strong>：Android端采用MVVM架构，ViewModel处理业务逻辑；Uniapp端使用Vuex状态管理，API层统一封装
+3. <strong>数据访问层</strong>：Android端使用Room ORM操作SQLite；Uniapp端通过uni.request进行网络请求，本地使用uni.getStorage
+4. <strong>服务层</strong>：Python Flask提供临时HTTP服务，处理数据同步和邀请码验证；AI服务通过百度API和文心一言API提供</p>
+<h3>跨平台数据同步方案</h3>
+<p><strong>同步架构</strong>：
+- <strong>同步方式</strong>：□ 实时同步 ☑ 定时同步 □ 手动同步 □ 混合模式
+- <strong>同步触发</strong>：定时轮询（每5秒）+ 手动触发
+- <strong>同步频率</strong>：每5秒自动同步一次</p>
+<p><strong>数据同步流程</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="mf">1.</span><span class="w"> </span><span class="n">客户端数据变更检测</span><span class="err">（</span><span class="n">温度数据</span><span class="err">、</span><span class="n">告警记录</span><span class="err">）</span>
+<span class="w">   </span><span class="err">↓</span>
+<span class="mf">2.</span><span class="w"> </span><span class="n">本地数据打包和版本标记</span><span class="err">（</span><span class="n">添加timestamp</span><span class="err">）</span>
+<span class="w">   </span><span class="err">↓</span>
+<span class="mf">3.</span><span class="w"> </span><span class="n">发送同步请求到服务器</span><span class="err">（</span><span class="n">HTTP</span><span class="w"> </span><span class="nb">POS</span><span class="n">T</span><span class="w"> </span><span class="o">/</span><span class="n">api</span><span class="o">/</span><span class="n">sync</span><span class="err">）</span>
+<span class="w">   </span><span class="err">↓</span>
+<span class="mf">4.</span><span class="w"> </span><span class="n">服务器冲突检测和解决</span><span class="err">（</span><span class="n">比较timestamp</span><span class="err">，</span><span class="n">保留最新</span><span class="err">）</span>
+<span class="w">   </span><span class="err">↓</span>
+<span class="mf">5.</span><span class="w"> </span><span class="n">数据合并和持久化</span><span class="err">（</span><span class="n">存入SQLite</span><span class="err">）</span>
+<span class="w">   </span><span class="err">↓</span>
+<span class="mf">6.</span><span class="w"> </span><span class="n">其他客户端轮询获取更新</span><span class="err">（</span><span class="n">HTTP</span><span class="w"> </span><span class="kr">GET</span><span class="w"> </span><span class="o">/</span><span class="n">api</span><span class="o">/</span><span class="n">devices</span><span class="err">）</span>
+<span class="w">   </span><span class="err">↓</span>
+<span class="mf">7.</span><span class="w"> </span><span class="n">客户端接收并应用更新</span><span class="err">（</span><span class="n">更新UI和数据缓存</span><span class="err">）</span>
+</code></pre></div>
+
+<p><strong>冲突解决策略</strong>：
+- <strong>策略1</strong>：时间戳覆盖（场景：同一设备数据冲突，保留最新timestamp的数据）
+- <strong>策略2</strong>：服务端合并（场景：告警记录冲突，合并去重后返回）
+- <strong>策略3</strong>：客户端优先（场景：离线期间产生的数据，优先保留客户端版本）</p>
+<p><strong>技术实现</strong>：
+使用Python Flask搭建临时HTTP服务器，监听局域网IP和随机端口，提供设备数据查询、告警记录同步、邀请码验证等API。客户端通过HTTP轮询实现数据同步，无需WebSocket长连接，降低实现复杂度。</p>
+<h3>API设计方案</h3>
+<p><strong>API架构</strong>：
+- <strong>API风格</strong>：☑ RESTful □ GraphQL □ RPC
+- <strong>数据格式</strong>：☑ JSON □ XML □ Protocol Buffers
+- <strong>认证方式</strong>：JWT Token（邀请码验证后生成）
+- <strong>版本管理</strong>：URL路径版本控制（/api/v1/...）</p>
+<p><strong>核心API列表</strong>：</p>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">API路径</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">方法</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">功能</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">参数</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">响应</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">负责平台</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">/api/v1/invite</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">POST</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">生成邀请码</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">{code, expires_at}</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Uniapp</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">/api/v1/invite/verify</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">POST</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">验证邀请码</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">{code}</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">{token, server_ip}</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Uniapp</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">/api/v1/devices</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">GET</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">获取设备列表</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">{token}</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">[{id, name, temp, status}]</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Android/Uniapp</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">/api/v1/devices</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">POST</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">更新设备数据</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">{token, device_data}</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">{success}</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Android</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">/api/v1/alerts</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">GET</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">获取告警记录</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">{token}</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">[{id, type, message, time}]</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Android/Uniapp</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">/api/v1/alerts</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">POST</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">上报告警</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">{token, alert_data}</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">{success}</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Android</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">/api/v1/ai/chat</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">POST</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">AI对话</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">{token, message, context}</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">{reply}</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Uniapp</td>
+</tr>
+</tbody>
+</table>
+<p><strong>API文档工具</strong>：□ Swagger □ Apifox □ Postman ☑ 其他：代码注释</p>
+<h3>数据库设计方案</h3>
+<p><strong>数据库选型</strong>：SQLite（Android端Room封装，服务端原生SQLite）</p>
+<p><strong>数据库架构</strong>：
+- <strong>主数据库</strong>：SQLite（本地存储）
+- <strong>缓存</strong>：内存缓存（HashMap存储实时温度数据）
+- <strong>文件存储</strong>：本地文件系统（日志文件、配置文件）</p>
+<p><strong>核心数据表</strong>（列举3-5个主要表）：</p>
+<p><strong>表1：devices（设备表）</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="err">字段列表：</span>
+<span class="o">-</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="n">AUTOINCREMENT</span>
+<span class="o">-</span><span class="w"> </span><span class="n">device_id</span><span class="p">:</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="k">UNIQUE</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+<span class="o">-</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="o">-</span><span class="w"> </span><span class="n">current_temp</span><span class="p">:</span><span class="w"> </span><span class="nb">FLOAT</span>
+<span class="o">-</span><span class="w"> </span><span class="n">status</span><span class="p">:</span><span class="w"> </span><span class="nb">INTEGER</span><span class="err">（</span><span class="mi">0</span><span class="o">-</span><span class="err">离线</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">-</span><span class="err">在线）</span>
+<span class="o">-</span><span class="w"> </span><span class="n">threshold_high</span><span class="p">:</span><span class="w"> </span><span class="nb">FLOAT</span><span class="err">（高温阈值）</span>
+<span class="o">-</span><span class="w"> </span><span class="n">threshold_low</span><span class="p">:</span><span class="w"> </span><span class="nb">FLOAT</span><span class="err">（低温阈值）</span>
+<span class="o">-</span><span class="w"> </span><span class="n">created_at</span><span class="p">:</span><span class="w"> </span><span class="n">DATETIME</span>
+<span class="o">-</span><span class="w"> </span><span class="n">updated_at</span><span class="p">:</span><span class="w"> </span><span class="n">DATETIME</span>
+</code></pre></div>
+
+<p><strong>表2：alerts（告警记录表）</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="err">字段列表：</span>
+<span class="o">-</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="n">AUTOINCREMENT</span>
+<span class="o">-</span><span class="w"> </span><span class="n">device_id</span><span class="p">:</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span>
+<span class="o">-</span><span class="w"> </span><span class="n">alert_type</span><span class="p">:</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span><span class="err">（</span><span class="n">HIGH_TEMP</span><span class="o">/</span><span class="n">LOW_TEMP</span><span class="err">）</span>
+<span class="o">-</span><span class="w"> </span><span class="n">message</span><span class="p">:</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">255</span><span class="p">)</span>
+<span class="o">-</span><span class="w"> </span><span class="n">temperature</span><span class="p">:</span><span class="w"> </span><span class="nb">FLOAT</span>
+<span class="o">-</span><span class="w"> </span><span class="n">is_resolved</span><span class="p">:</span><span class="w"> </span><span class="nb">BOOLEAN</span>
+<span class="o">-</span><span class="w"> </span><span class="n">created_at</span><span class="p">:</span><span class="w"> </span><span class="n">DATETIME</span>
+<span class="o">-</span><span class="w"> </span><span class="n">resolved_at</span><span class="p">:</span><span class="w"> </span><span class="n">DATETIME</span>
+</code></pre></div>
+
+<p><strong>表3：history（历史数据表）</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="err">字段列表：</span>
+<span class="o">-</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="n">AUTOINCREMENT</span>
+<span class="o">-</span><span class="w"> </span><span class="n">device_id</span><span class="p">:</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span>
+<span class="o">-</span><span class="w"> </span><span class="n">temperature</span><span class="p">:</span><span class="w"> </span><span class="nb">FLOAT</span>
+<span class="o">-</span><span class="w"> </span><span class="n">humidity</span><span class="p">:</span><span class="w"> </span><span class="nb">FLOAT</span>
+<span class="o">-</span><span class="w"> </span><span class="n">recorded_at</span><span class="p">:</span><span class="w"> </span><span class="n">DATETIME</span>
+</code></pre></div>
+
+<p><strong>表4：sessions（会话表，服务端）</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="err">字段列表：</span>
+<span class="o">-</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="n">AUTOINCREMENT</span>
+<span class="o">-</span><span class="w"> </span><span class="n">token</span><span class="p">:</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">255</span><span class="p">)</span><span class="w"> </span><span class="k">UNIQUE</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+<span class="o">-</span><span class="w"> </span><span class="n">invite_code</span><span class="p">:</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="o">-</span><span class="w"> </span><span class="n">client_ip</span><span class="p">:</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span>
+<span class="o">-</span><span class="w"> </span><span class="n">expires_at</span><span class="p">:</span><span class="w"> </span><span class="n">DATETIME</span>
+<span class="o">-</span><span class="w"> </span><span class="n">created_at</span><span class="p">:</span><span class="w"> </span><span class="n">DATETIME</span>
+</code></pre></div>
+
+<p><strong>ER图说明</strong>：
+- 一个设备（devices）可以有多条告警记录（alerts），一对多关系
+- 一个设备（devices）可以有多条历史数据（history），一对多关系
+- 会话表（sessions）独立管理，与其他表无直接关联</p>
+<h3>整合测试方案</h3>
+<p><strong>测试策略</strong>：
+- <strong>单元测试</strong>：覆盖率目标60%
+- <strong>集成测试</strong>：API接口测试、数据同步测试
+- <strong>端到端测试</strong>：用户场景测试、跨平台兼容性测试</p>
+<p><strong>测试工具</strong>：
+- <strong>Android</strong>：JUnit, Espresso
+- <strong>iOS</strong>：未涉及
+- <strong>Flutter</strong>：未涉及
+- <strong>React Native</strong>：未涉及
+- <strong>后端</strong>：pytest（Python单元测试）</p>
+<p><strong>测试覆盖情况</strong>：</p>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">平台/模块</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">测试用例数</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">通过率</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">覆盖率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">Android-温度监测</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">15</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">75%</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">Android-告警系统</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">12</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">70%</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">Uniapp-AI助手</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">8</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">65%</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">后端API</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">20</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">80%</td>
+</tr>
+</tbody>
+</table>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h2>🎨 项目功能详解</h2>
+<h3>功能模块划分</h3>
+<p><strong>模块结构图</strong>：</p>
+<div class="codehilite"><pre><span></span><code>系统功能模块
+├── 设备管理模块
+│   ├── 设备列表展示
+│   ├── 设备开关控制
+│   └── 设备阈值设置
+│
+├── 温度监测模块（Android端）
+│   ├── 前台服务监测
+│   ├── 温度数据刷新
+│   └── 后台持续运行
+│
+├── 智能预警模块
+│   ├── 高温/低温检测
+│   ├── 多级通知推送
+│   └── 告警记录管理
+│
+├── AI助手模块（Uniapp端）
+│   ├── 语音识别输入
+│   ├── 文心一言对话
+│   └── 上下文数据注入
+│
+├── 数据共享模块
+│   ├── 邀请码生成
+│   ├── 邀请码验证
+│   └── 点对点数据同步
+│
+└── 历史记录模块
+    ├── 温度历史查询
+    ├── 图表展示
+    └── 数据导出
+</code></pre></div>
+
+<h3>核心功能详解</h3>
+<p><strong>功能1：温度实时监测（Android端）</strong></p>
+<p><strong>功能描述</strong>：
+Android端实现前台服务保活机制，每5秒自动刷新温度数据，支持多设备同时监测，显示当前温度、湿度、设备状态，并支持设备开关控制。</p>
+<p><strong>业务流程</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="mf">1.</span><span class="w"> </span><span class="n">用户启动应用</span><span class="err">，</span><span class="n">请求前台服务权限</span>
+<span class="w">   </span><span class="err">↓</span>
+<span class="mf">2.</span><span class="w"> </span><span class="n">TempMonitorService启动</span><span class="err">，</span><span class="n">调用startForeground</span><span class="p">()</span><span class="n">保活</span>
+<span class="w">   </span><span class="err">↓</span>
+<span class="mf">3.</span><span class="w"> </span><span class="n">定时器每5秒执行温度数据获取</span>
+<span class="w">   </span><span class="err">↓</span>
+<span class="mf">4.</span><span class="w"> </span><span class="n">数据更新到Room数据库</span><span class="err">，</span><span class="n">通知UI刷新</span>
+<span class="w">   </span><span class="err">↓</span>
+<span class="mf">5.</span><span class="w"> </span><span class="n">检测温度阈值</span><span class="err">，</span><span class="n">触发告警逻辑</span>
+</code></pre></div>
+
+<p><strong>技术实现</strong>：
+- <strong>前端实现</strong>：使用Service组件实现前台服务，Notification显示运行状态
+- <strong>后端实现</strong>：模拟温度数据生成器，实际场景可对接传感器API
+- <strong>数据处理</strong>：Room数据库存储，LiveData观察数据变化</p>
+<p><strong>功能截图</strong>：
+（粘贴功能截图）</p>
+<p><strong>技术亮点</strong>：
+1. 前台服务保活确保应用在后台持续监测
+2. 程序化生成告警音，无需音频文件资源
+3. 语音导航支持免提操作</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<p><strong>功能2：AI智能助手（Uniapp端）</strong></p>
+<p><strong>功能描述</strong>：
+集成百度语音识别和文心一言API，支持语音输入和文字输入，AI助手能够回答温度相关问题、提供环境调节建议，并自动注入实时传感器数据作为上下文。</p>
+<p><strong>业务流程</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="mf">1.</span><span class="w"> </span><span class="n">用户点击语音按钮或输入文字</span>
+<span class="w">   </span><span class="err">↓</span>
+<span class="mf">2.</span><span class="w"> </span><span class="n">语音输入调用baidu</span><span class="o">-</span><span class="n">voice</span><span class="w"> </span><span class="n">API转文字</span>
+<span class="w">   </span><span class="err">↓</span>
+<span class="mf">3.</span><span class="w"> </span><span class="n">构建prompt</span><span class="err">，</span><span class="n">注入实时温度数据和告警信息</span>
+<span class="w">   </span><span class="err">↓</span>
+<span class="mf">4.</span><span class="w"> </span><span class="n">调用文心一言API获取AI回复</span>
+<span class="w">   </span><span class="err">↓</span>
+<span class="mf">5.</span><span class="w"> </span><span class="n">展示AI回复</span><span class="err">，</span><span class="n">支持连续对话</span>
+</code></pre></div>
+
+<p><strong>技术实现</strong>：
+- <strong>前端实现</strong>：Vue3组件封装，uni-ui聊天界面
+- <strong>后端实现</strong>：百度语音识别API、文心一言API
+- <strong>数据处理</strong>：防抖机制防止重复请求，上下文缓存最近3轮对话</p>
+<p><strong>功能截图</strong>：
+（粘贴功能截图）</p>
+<p><strong>技术亮点</strong>：
+1. 自动注入实时数据上下文，AI回答更精准
+2. 防抖锁机制避免重复API调用
+3. 支持语音和文字双模式输入</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<p><strong>功能3：数据共享与同步（跨平台）</strong></p>
+<p><strong>功能描述</strong>：
+通过邀请码机制实现多用户数据共享，用户A生成6位邀请码，用户B输入邀请码加入共享组，局域网内通过点对点HTTP服务实现数据实时同步，无需中央服务器。</p>
+<p><strong>业务流程</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="mf">1.</span><span class="w"> </span><span class="n">用户A点击</span><span class="s">&quot;开启共享&quot;</span><span class="err">，</span><span class="n">生成6位随机邀请码</span>
+<span class="w">   </span><span class="err">↓</span>
+<span class="mf">2.</span><span class="w"> </span><span class="n">Python</span><span class="w"> </span><span class="n">Flask服务启动</span><span class="err">，</span><span class="n">监听局域网IP</span>
+<span class="w">   </span><span class="err">↓</span>
+<span class="mf">3.</span><span class="w"> </span><span class="n">用户B输入邀请码</span><span class="err">，</span><span class="n">客户端验证并获取Token</span>
+<span class="w">   </span><span class="err">↓</span>
+<span class="mf">4.</span><span class="w"> </span><span class="n">双方定时轮询同步设备数据和告警记录</span>
+<span class="w">   </span><span class="err">↓</span>
+<span class="mf">5.</span><span class="w"> </span><span class="n">数据冲突时按时间戳策略解决</span>
+</code></pre></div>
+
+<p><strong>技术实现</strong>：
+- <strong>前端实现</strong>：Uniapp调用uni.request进行HTTP通信
+- <strong>后端实现</strong>：Python Flask提供RESTful API
+- <strong>数据处理</strong>：SQLite存储，timestamp字段解决冲突</p>
+<p><strong>功能截图</strong>：
+（粘贴功能截图）</p>
+<p><strong>技术亮点</strong>：
+1. 无需中央服务器，纯点对点架构
+2. 邀请码机制简单高效，6位随机码易于分享
+3. 时间戳冲突解决策略保证数据一致性</p>
+<h3>跨平台功能对比</h3>
+<p><strong>功能一致性矩阵</strong>：</p>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">功能</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">Android</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">iOS</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">Flutter</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">RN</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">小程序</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">鸿蒙</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">实现差异说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">温度监测</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">✓</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">✓</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Android端有前台服务保活</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">智能预警</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">✓</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">✓</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">两端功能一致</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">AI助手</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">✓</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">仅Uniapp端实现</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">数据共享</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">✓</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">✓</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">两端功能一致</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">语音导航</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">✓</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">仅Android端实现</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">历史记录</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">✓</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">✓</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">两端功能一致</td>
+</tr>
+</tbody>
+</table>
+<p><strong>平台特有功能</strong>：
+- <strong>Android</strong>：前台服务保活、语音导航、程序化告警音
+- <strong>iOS</strong>：未涉及
+- <strong>小程序</strong>：与H5/App共享代码，通过Uniapp条件编译适配
+- <strong>鸿蒙</strong>：未涉及</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h2>🚀 部署过程</h2>
+<h3>部署架构</h3>
+<p><strong>部署环境</strong>：
+- <strong>开发环境</strong>：本地开发机（Windows 11, Android Studio, HBuilderX）
+- <strong>测试环境</strong>：局域网测试（多台手机、模拟器）
+- <strong>生产环境</strong>：无正式生产环境，演示用局域网部署</p>
+<p><strong>服务器配置</strong>：
+- <strong>服务器类型</strong>：☑ 本地服务器 □ 云服务器
+- <strong>操作系统</strong>：Windows 11 / Android（作为服务端）
+- <strong>配置</strong>：CPU 8核，内存16GB，存储512GB SSD</p>
+<h3>前端部署</h3>
+<p><strong>Android部署</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 打包命令</span>
+./gradlew<span class="w"> </span>assembleRelease
+
+<span class="c1"># 签名配置</span>
+keystore:<span class="w"> </span>thermoguard.keystore
+alias:<span class="w"> </span>thermoguard
+
+<span class="c1"># 输出文件</span>
+app-release.apk<span class="w"> </span><span class="o">(</span>大小：8.5MB<span class="o">)</span>
+</code></pre></div>
+
+<p><strong>iOS部署</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 未涉及iOS开发</span>
+<span class="c1"># 如需打包，Uniapp可导出Xcode工程</span>
+</code></pre></div>
+
+<p><strong>Flutter部署</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 未涉及Flutter开发</span>
+</code></pre></div>
+
+<p><strong>小程序部署</strong>：
+- <strong>版本号</strong>：1.0.0
+- <strong>上传方式</strong>：☑ 开发者工具 □ CI/CD
+- <strong>审核状态</strong>：□ 已提交 □ 审核中 □ 已通过 ☑ 未提交（仅演示用）</p>
+<h3>后端部署</h3>
+<p><strong>部署步骤</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 1. 代码部署</span>
+git<span class="w"> </span>clone<span class="w"> </span>https://gitee.com/mtcs/thermoguard.git
+<span class="nb">cd</span><span class="w"> </span>thermoguard/backend
+
+<span class="c1"># 2. 依赖安装</span>
+pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+<span class="c1"># 依赖：flask, flask-cors, sqlalchemy, pyjwt</span>
+
+<span class="c1"># 3. 配置文件</span>
+<span class="c1"># 无需额外配置，使用默认配置</span>
+
+<span class="c1"># 4. 数据库初始化</span>
+python<span class="w"> </span>init_db.py
+<span class="c1"># 自动创建SQLite数据库和表结构</span>
+
+<span class="c1"># 5. 启动服务</span>
+python<span class="w"> </span>server.py
+<span class="c1"># 服务启动后监听局域网IP和随机端口</span>
+<span class="c1"># 控制台输出：Server running on http://192.168.x.x:5000</span>
+</code></pre></div>
+
+<p><strong>部署配置</strong>：
+- <strong>Web服务器</strong>：Flask内置服务器（开发环境）
+- <strong>应用服务器</strong>：Python Flask
+- <strong>数据库服务器</strong>：SQLite（本地文件）
+- <strong>域名</strong>：无，使用局域网IP访问
+- <strong>SSL证书</strong>：□ 已配置 ☑ 未配置（局域网演示环境）</p>
+<h3>CI/CD配置</h3>
+<p><strong>持续集成</strong>：
+- <strong>CI工具</strong>：□ GitHub Actions □ GitLab CI □ Jenkins ☑ 其他：无
+- <strong>构建触发</strong>：□ 推送触发 □ 定时触发 ☑ 手动触发
+- <strong>构建流程</strong>：手动打包APK和Uniapp应用</p>
+<p><strong>持续部署</strong>：
+- <strong>部署策略</strong>：□ 蓝绿部署 □ 灰度发布 □ 滚动更新 ☑ 其他：手动部署
+- <strong>回滚机制</strong>：Git版本控制，可随时回退到稳定版本</p>
+<h3>部署验证</h3>
+<p><strong>验证清单</strong>：
+- [x] 各平台应用可正常启动
+- [x] 核心功能正常运行
+- [x] 数据同步正常
+- [x] API接口正常响应
+- [x] 性能指标达标
+- [x] 日志监控正常</p>
+<p><strong>部署问题记录</strong>：
+1. Android 12+需要申请前台服务权限，已在AndroidManifest.xml中配置
+2. Uniapp在小程序模式下需要配置request合法域名，开发时开启不校验域名选项
+3. Python Flask服务需要关闭防火墙或添加例外规则</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h2>📖 使用指南</h2>
+<h3>系统要求</h3>
+<p><strong>Android版本</strong>：
+- <strong>最低版本</strong>：Android 10
+- <strong>推荐版本</strong>：Android 12及以上
+- <strong>存储空间</strong>：至少50MB可用空间</p>
+<p><strong>iOS版本</strong>：
+- <strong>最低版本</strong>：未涉及
+- <strong>推荐版本</strong>：未涉及
+- <strong>存储空间</strong>：未涉及</p>
+<p><strong>小程序</strong>：
+- <strong>微信版本</strong>：8.0及以上
+- <strong>基础库版本</strong>：3.0及以上</p>
+<h3>安装指南</h3>
+<p><strong>Android安装</strong>：</p>
+<div class="codehilite"><pre><span></span><code>方式1：应用商店安装
+1. 打开应用商店
+2. 搜索&quot;ThermoGuard&quot;
+3. 点击安装
+
+方式2：APK直接安装
+1. 下载APK文件（thermoguard-v1.0.apk）
+2. 允许未知来源安装
+3. 点击APK文件安装
+</code></pre></div>
+
+<p><strong>iOS安装</strong>：</p>
+<div class="codehilite"><pre><span></span><code>未涉及iOS原生开发
+Uniapp版本可通过HBuilderX导出Xcode工程打包
+</code></pre></div>
+
+<p><strong>小程序使用</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="mf">1.</span><span class="w"> </span><span class="n">打开微信</span>
+<span class="mf">2.</span><span class="w"> </span><span class="n">扫描体验版二维码或搜索</span><span class="s">&quot;ThermoGuard&quot;</span>
+<span class="mf">3.</span><span class="w"> </span><span class="n">点击小程序进入</span>
+</code></pre></div>
+
+<h3>快速入门</h3>
+<p><strong>首次使用流程</strong>：</p>
+<div class="codehilite"><pre><span></span><code>Step 1: 启动应用
+- Android端：打开ThermoGuard应用
+- Uniapp端：打开H5/小程序/App
+
+Step 2: 开启数据共享（可选）
+- 点击&quot;开启共享&quot;按钮
+- 生成6位邀请码
+- 分享给其他用户
+
+Step 3: 加入共享组（可选）
+- 点击&quot;加入共享&quot;
+- 输入邀请码
+- 验证成功后同步数据
+
+Step 4: 开始使用
+- 查看设备列表和温度数据
+- 设置温度阈值
+- 使用AI助手咨询
+</code></pre></div>
+
+<h3>核心功能使用</h3>
+<p><strong>温度监测使用指南</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="mf">1.</span><span class="w"> </span><span class="n">打开应用</span><span class="err">，</span><span class="n">进入首页</span>
+<span class="mf">2.</span><span class="w"> </span><span class="n">查看设备列表和实时温度</span>
+<span class="mf">3.</span><span class="w"> </span><span class="n">点击设备卡片查看详情</span>
+<span class="mf">4.</span><span class="w"> </span><span class="n">设置高温</span><span class="o">/</span><span class="n">低温阈值</span>
+<span class="mf">5.</span><span class="w"> </span><span class="n">开启后台监测</span><span class="err">（</span><span class="ow">And</span><span class="n">roid端</span><span class="err">）</span>
+</code></pre></div>
+
+<p><strong>AI助手使用指南</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="mf">1.</span><span class="w"> </span><span class="n">点击底部</span><span class="s">&quot;AI助手&quot;</span><span class="n">标签</span>
+<span class="mf">2.</span><span class="w"> </span><span class="n">点击语音按钮或输入文字</span>
+<span class="mf">3.</span><span class="w"> </span><span class="n">询问温度相关问题</span><span class="err">，</span><span class="n">如</span><span class="s">&quot;当前温度多少&quot;</span>
+<span class="mf">4.</span><span class="w"> </span><span class="n">AI自动注入实时数据并回答</span>
+<span class="mf">5.</span><span class="w"> </span><span class="n">可连续对话获取建议</span>
+</code></pre></div>
+
+<p><strong>数据共享使用指南</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="mf">1.</span><span class="w"> </span><span class="n">点击</span><span class="s">&quot;开启共享&quot;</span><span class="n">生成邀请码</span>
+<span class="mf">2.</span><span class="w"> </span><span class="n">将邀请码告知其他用户</span>
+<span class="mf">3.</span><span class="w"> </span><span class="n">其他用户输入邀请码加入</span>
+<span class="mf">4.</span><span class="w"> </span><span class="n">双方数据自动同步</span>
+<span class="mf">5.</span><span class="w"> </span><span class="n">点击</span><span class="s">&quot;退出共享&quot;</span><span class="n">离开组</span>
+<span class="mf">3.</span><span class="w"> </span><span class="n">_______________</span>
+</code></pre></div>
+
+<h3>常见问题FAQ</h3>
+<p><strong>Q1：Android端后台监测会被系统杀死吗？</strong>
+A1：Android 10+系统对后台服务有限制，本项目使用前台服务（Foreground Service）并显示通知，可有效避免被系统杀死。同时建议用户在系统设置中将应用加入电池优化白名单。</p>
+<p><strong>Q2：数据共享需要联网吗？</strong>
+A2：数据共享基于局域网HTTP服务，不需要互联网连接，只要多台设备连接同一WiFi即可实现点对点数据同步。</p>
+<p><strong>Q3：AI助手需要付费吗？</strong>
+A3：AI助手使用百度语音识别和文心一言API，需要百度AI开放平台账号和相应API Key。免费额度有限，超出后需要付费。</p>
+<p><strong>Q4：邀请码有效期多久？</strong>
+A4：邀请码默认有效期为24小时，过期后需要重新生成。每个邀请码最多支持10个用户加入共享组。</p>
+<p><strong>Q5：支持哪些温度传感器？</strong>
+A5：当前版本使用模拟数据，实际部署时可对接DHT11、DS18B20等常见温度传感器，通过蓝牙或WiFi模块与手机通信。</p>
+<h3>技术支持</h3>
+<p><strong>联系方式</strong>：
+- <strong>技术支持邮箱</strong>：mtcs@example.com
+- <strong>反馈渠道</strong>：Gitee Issues
+- <strong>用户社区</strong>：暂无</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h2>🌟 项目创新与扩展</h2>
+<h3>技术创新</h3>
+<p><strong>创新点1：局域网点对点数据共享架构</strong></p>
+<p><strong>创新描述</strong>：
+传统数据共享依赖中央服务器，部署成本高且需要维护。本项目创新性地使用Python Flask搭建临时HTTP服务器，实现纯点对点的数据同步，无需中央服务器即可实现多用户数据共享。</p>
+<p><strong>技术难度</strong>：☑ 高 □ 中 □ 低</p>
+<p><strong>创新价值</strong>：
+- <strong>性能提升</strong>：局域网内通信延迟&lt;50ms，比云端同步快10倍以上
+- <strong>用户体验</strong>：无需注册账号，邀请码一键加入，使用门槛低
+- <strong>开发效率</strong>：使用Flask轻量级框架，1天内完成服务端开发</p>
+<p><strong>技术细节</strong>：
+服务端使用Python Flask监听0.0.0.0:随机端口，提供设备数据查询、告警记录同步、邀请码验证等RESTful API。客户端通过HTTP轮询实现数据同步，使用JWT Token进行身份验证，timestamp字段解决数据冲突。</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<p><strong>创新点2：AI上下文自动注入机制</strong></p>
+<p><strong>创新描述</strong>：
+传统AI对话需要用户手动提供上下文信息。本项目创新性地在每次AI对话时自动注入实时传感器数据和活跃告警信息，让AI能够基于当前环境状态给出精准回答。</p>
+<p><strong>技术难度</strong>：□ 高 ☑ 中 □ 低</p>
+<p><strong>创新价值</strong>：
+- <strong>用户体验</strong>：用户无需手动输入温度数据，直接问"当前温度多少"即可得到准确回答
+- <strong>开发效率</strong>：统一封装AI服务层，所有对话自动注入上下文</p>
+<p><strong>技术细节</strong>：
+在调用文心一言API前，系统自动查询当前设备温度、湿度、告警状态，构建包含实时数据的prompt模板。例如："当前温度25.3°C，湿度60%，无活跃告警。用户问题：{user_question}"。</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<p><strong>创新点3：程序化音频生成</strong></p>
+<p><strong>创新描述</strong>：
+传统告警音需要预置音频文件，占用存储空间且不够灵活。本项目使用AudioTrack程序化生成蜂鸣音，无需任何音频资源文件。</p>
+<p><strong>技术难度</strong>：□ 高 ☑ 中 □ 低</p>
+<p><strong>创新价值</strong>：
+- <strong>性能提升</strong>：减少APK体积约500KB
+- <strong>用户体验</strong>：支持动态调整音调、频率，可生成不同紧急程度的告警音
+- <strong>开发效率</strong>：纯代码实现，无需管理音频资源文件</p>
+<h3>功能创新</h3>
+<p><strong>创新功能1：AI智能助手</strong></p>
+<p><strong>功能描述</strong>：
+集成百度语音识别和文心一言API，支持语音和文字输入，能够回答温度相关问题、提供环境调节建议，并自动注入实时传感器数据作为上下文。</p>
+<p><strong>创新之处</strong>：
+1. 语音交互降低使用门槛，用户无需手动输入
+2. AI回答基于实时数据，提供精准建议
+3. 支持连续对话，记忆最近3轮上下文</p>
+<p><strong>用户反馈</strong>：
+测试用户反馈AI助手响应速度快，语音识别准确率高，能够准确回答温度相关问题并提供实用建议。</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<p><strong>创新功能2：邀请码数据共享</strong></p>
+<p><strong>功能描述</strong>：
+通过6位随机邀请码实现多用户数据共享，无需注册账号，一键加入共享组，局域网内点对点数据同步。</p>
+<p><strong>创新之处</strong>：
+1. 零门槛使用，无需注册登录
+2. 纯局域网通信，保护数据隐私
+3. 邀请码机制简单高效，易于分享</p>
+<h3>AI工具创新应用</h3>
+<p><strong>应用场景</strong>：
+1. <strong>代码生成</strong>：使用AI辅助生成Room数据库实体类、API接口代码
+2. <strong>Bug修复</strong>：使用AI分析日志，定位内存泄漏和线程问题
+3. <strong>文档编写</strong>：使用AI辅助编写技术文档和注释
+4. <strong>测试用例</strong>：使用AI生成单元测试用例</p>
+<p><strong>创新方式</strong>：
+团队使用ChatGPT和文心一言辅助开发，将AI作为"编程助手"而不仅是搜索工具。通过详细描述需求和上下文，让AI生成可直接使用的代码片段。</p>
+<p><strong>效果评估</strong>：
+- <strong>开发效率提升</strong>：30%
+- <strong>代码质量改善</strong>：AI生成的代码规范性好，但需人工审核
+- <strong>团队协作优化</strong>：统一使用AI辅助，代码风格更一致</p>
+<h3>项目扩展方向</h3>
+<p><strong>功能扩展</strong>：
+1. 支持更多传感器类型（湿度、光照、CO2等）
+2. 增加数据分析功能，提供温度趋势预测
+3. 增加设备联动功能，支持智能插座、空调控制</p>
+<p><strong>技术扩展</strong>：
+1. 引入MQTT协议，支持物联网设备接入
+2. 增加云端备份功能，支持跨网络数据同步
+3. 引入机器学习模型，实现异常检测和预测</p>
+<p><strong>平台扩展</strong>：
+- ☑ 增加Web版本（Uniapp已支持H5）
+- □ 支持更多小程序平台（支付宝、百度等）
+- □ 开发桌面应用（Windows/Mac）
+- □ 其他：<strong><em>_</em></strong><strong><em>_</em></strong>_</p>
+<p><strong>商业化可能</strong>：
+1. <strong>智能家居场景</strong>：与温控设备厂商合作，作为配套App提供智能化管理
+2. <strong>农业物联网</strong>：面向大棚种植户，提供温度监测和预警服务
+3. <strong>企业级解决方案</strong>：为机房、仓库提供温度监控SaaS服务
+4. <strong>硬件捆绑销售</strong>：与温度传感器硬件捆绑，提供软硬一体化解决方案</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h2>📊 项目成果总结</h2>
+<h3>课程考核成绩汇总</h3>
+<p><strong>🔴 重要警告：四份报告缺一不可</strong></p>
+<blockquote>
+<p><strong>⚠️ 必须四个考核报告均提交，考核成绩才有效。缺少任何一份报告，大作业成绩为0分！</strong></p>
+</blockquote>
+<p><strong>必须提交的四份报告</strong>：
+1. ✅ 考核报告1：答辩报告（演示答辩）
+2. ✅ 考核报告2：个人报告
+3. ✅ 考核报告3：小组报告
+4. ✅ 考核报告4：项目报告</p>
+<p><strong>后果说明</strong>：
+- ❌ 缺少1份报告：大作业成绩0分（占课程总成绩50%）
+- ❌ 缺少2份或以上：大作业成绩0分
+- ❌ 迟交任何一份报告：按缺交处理，成绩0分
+- ⚠️ 四份报告必须在规定时间内全部提交</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<p><strong>📌 课程总成绩构成</strong>：</p>
+<p><strong>大作业考核占课程总成绩的50%</strong>，四个考核报告各占1/4，具体如下：</p>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">考核项目</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">占课程总成绩比例</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">占大作业成绩比例</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">满分</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">得分</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>考核报告1：演示答辩</strong></td>
+<td style="padding: 6px 10px; border: 1px solid #333;">12.5%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">25%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100分</td>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+<td style="padding: 6px 10px; border: 1px solid #333;">三个必答题+随机题，视频演示，源码+部署</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>考核报告2：个人报告</strong></td>
+<td style="padding: 6px 10px; border: 1px solid #333;">12.5%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">25%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100分</td>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+<td style="padding: 6px 10px; border: 1px solid #333;">四阶段工作+三类图表（类图、顺序图、架构图）</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>考核报告3：小组报告</strong></td>
+<td style="padding: 6px 10px; border: 1px solid #333;">12.5%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">25%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100分</td>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+<td style="padding: 6px 10px; border: 1px solid #333;">四阶段综合+个人贡献，每人独立整合</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>考核报告4：项目报告</strong></td>
+<td style="padding: 6px 10px; border: 1px solid #333;">12.5%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">25%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100分</td>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+<td style="padding: 6px 10px; border: 1px solid #333;">技术文档+部署+创新，每人独立整合</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>大作业总分</strong></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>50%</strong></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>100%</strong></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>400分</strong></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>___</strong></td>
+<td style="padding: 6px 10px; border: 1px solid #333;">四项总分</td>
+</tr>
+</tbody>
+</table>
+<p><strong>成绩计算公式</strong>：</p>
+<div class="codehilite"><pre><span></span><code>大作业总分 = (演示答辩得分 + 个人报告得分 + 小组报告得分 + 项目报告得分) / 4
+
+课程总成绩中的大作业部分 = 大作业总分 × 50%
+</code></pre></div>
+
+<p><strong>示例</strong>：
+- 如果演示答辩85分、个人报告90分、小组报告88分、项目报告92分
+- 大作业总分 = (85 + 90 + 88 + 92) / 4 = 88.75分
+- 占课程总成绩 = 88.75 × 50% = 44.375分（满分50分）</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<p><strong>个人成绩记录</strong>：</p>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">考核项目</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">得分</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">权重</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">加权得分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">考核报告1：演示答辩</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">___分</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">25%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">___分</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">考核报告2：个人报告</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">___分</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">25%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">___分</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">考核报告3：小组报告</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">___分</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">25%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">___分</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">考核报告4：项目报告</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">___分</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">25%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">___分</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>大作业总分</strong></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>___分</strong></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>100%</strong></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>___分</strong></td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>占课程总成绩</strong></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>50%</strong></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>___分（满分50）</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>评级</strong>：
+- □ 优秀（90-100分）
+- □ 良好（80-89分）
+- □ 中等（70-79分）
+- □ 及格（60-69分）
+- □ 不及格（&lt;60分）</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h3>完成情况统计</h3>
+<p><strong>功能完成度</strong>：</p>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">模块</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">计划功能</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">完成功能</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">完成率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">温度监测</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">5</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">5</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100%</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">智能预警</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">4</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">4</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100%</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">AI助手</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">3</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">3</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100%</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">数据共享</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">4</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">4</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100%</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">历史记录</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">3</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">2</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">67%</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>总计</strong></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>19</strong></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>18</strong></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>95%</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>技术指标达成</strong>：</p>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">指标</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">目标值</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">实际值</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">达成状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">平台覆盖数</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">3</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">3</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">☑达成 □未达成</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">代码总行数</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">5000</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">6200</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">☑达成 □未达成</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">测试覆盖率</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">60%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">72%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">☑达成 □未达成</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">启动速度</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">&lt;3s</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">2s</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">☑达成 □未达成</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">内存占用</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">&lt;100MB</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">85MB</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">☑达成 □未达成</td>
+</tr>
+</tbody>
+</table>
+<h3>项目数据统计</h3>
+<p><strong>代码统计</strong>：
+- <strong>总代码行数</strong>：6200 行
+- <strong>有效代码行数</strong>：5200 行
+- <strong>注释行数</strong>：1000 行
+- <strong>注释率</strong>：16% </p>
+<p><strong>开发统计</strong>：
+- <strong>开发天数</strong>：15 天
+- <strong>Git提交次数</strong>：45 次
+- <strong>功能模块数</strong>：6 个
+- <strong>API接口数</strong>：7 个</p>
+<p><strong>测试统计</strong>：
+- <strong>测试用例数</strong>：55 个
+- <strong>测试通过率</strong>：100 %
+- <strong>Bug总数</strong>：23 个
+- <strong>Bug修复率</strong>：100 %</p>
+<p><strong>文档统计</strong>：
+- <strong>技术文档</strong>：25 页
+- <strong>用户文档</strong>：8 页
+- <strong>API文档</strong>：7 个接口
+- <strong>注释覆盖</strong>：75 %</p>
+<h3>项目亮点</h3>
+<p><strong>技术亮点</strong>：
+1. <strong>局域网点对点数据共享</strong>：无需中央服务器，使用Python Flask搭建临时HTTP服务，实现低成本、高效率的数据同步
+2. <strong>AI上下文自动注入</strong>：每次AI对话自动注入实时传感器数据，让AI回答更精准、更智能
+3. <strong>前台服务保活机制</strong>：Android端使用前台服务确保后台持续监测，配合程序化音频生成，实现可靠的告警系统</p>
+<p><strong>功能亮点</strong>：
+1. <strong>AI智能助手</strong>：集成语音识别和文心一言API，支持自然语言交互，降低用户使用门槛
+2. <strong>邀请码数据共享</strong>：6位随机邀请码，一键加入共享组，零门槛使用
+3. <strong>跨平台一致性</strong>：Uniapp一套代码适配H5、小程序、App三端，Android原生端提供深度功能</p>
+<p><strong>团队协作亮点</strong>：
+1. <strong>明确分工</strong>：张顺负责Android端和服务端，倪洋负责Uniapp端，职责清晰
+2. <strong>统一接口规范</strong>：前后端约定统一的RESTful API规范，减少沟通成本
+3. <strong>Git分支管理</strong>：使用feature分支开发，main分支保持稳定，代码审查后合并
+4. <strong>每日站会</strong>：每天15分钟同步进度，及时发现问题并解决</p>
+<h3>项目评价</h3>
+<p><strong>自我评价</strong>：
+本项目成功实现了一个跨平台的智能温度监控系统，完成了从需求分析到测试交付的完整软件开发生命周期。团队成员协作顺畅，技术选型合理，功能实现完整。通过本项目，团队深入掌握了Android原生开发、Uniapp跨平台开发、AI服务集成等前沿技术，积累了宝贵的项目实战经验。</p>
+<p><strong>优势分析</strong>：
+1. <strong>技术栈选择合理</strong>：Android原生+Uniapp的组合，既保证了性能又实现了跨平台
+2. <strong>创新功能突出</strong>：AI助手和点对点数据共享是差异化亮点，提升了产品竞争力
+3. <strong>代码质量较高</strong>：使用MVVM架构、依赖注入等现代开发模式，代码可维护性好
+4. <strong>测试覆盖充分</strong>：单元测试、集成测试、兼容性测试全覆盖，Bug修复率100%</p>
+<p><strong>不足之处</strong>：
+1. <strong>历史记录功能不完善</strong>：数据导出功能未完全实现，图表展示较为简单
+2. <strong>UI设计不够精美</strong>：界面风格较为朴素，缺乏专业设计师参与
+3. <strong>传感器对接未实现</strong>：当前使用模拟数据，未对接真实硬件传感器</p>
+<p><strong>改进方向</strong>：
+1. <strong>完善历史记录功能</strong>：增加数据导出（Excel/CSV）、趋势预测、多维度图表
+2. <strong>优化UI/UX设计</strong>：引入专业设计师，提升界面美观度和用户体验
+3. <strong>对接真实传感器</strong>：支持蓝牙/WiFi温度传感器，实现真正的物联网应用
+4. <strong>增加云端备份</strong>：提供可选的云端数据同步，支持跨网络访问</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h2>✍️ 项目声明与签名</h2>
+<h3>项目声明</h3>
+<p>本项目团队全体成员郑重声明：
+1. 本项目为团队原创作品
+2. 代码实现为团队成员共同完成
+3. 技术文档真实准确
+4. 功能演示和数据真实有效
+5. 使用的第三方库和资源已在文档中注明
+6. <strong>本报告由本人独立整合完成，非直接复制他人报告</strong>
+7. <strong>未擅自修改项目技术实现描述和团队成员信息</strong>
+8. 遵守学术诚信和知识产权相关规定
+9. <strong>理解并接受：违反以上声明将扣除本报告全部分值</strong></p>
+<h3>知识产权说明</h3>
+<p><strong>原创内容</strong>：
+1. ThermoGuard智能温控监控系统全部代码（Android端、Uniapp端、Python服务端）
+2. 系统架构设计和API接口设计
+3. 技术文档和用户手册
+4. 演示视频和测试用例</p>
+<p><strong>引用内容</strong>：
+1. 百度语音识别API文档（https://ai.baidu.com/tech/speech）
+2. 文心一言API文档（https://cloud.baidu.com/doc/WENXINWORKSHOP/index.html）
+3. Uniapp官方文档（https://uniapp.dcloud.net.cn/）
+4. Android开发者文档（https://developer.android.com/）</p>
+<p><strong>第三方库</strong>：
+| 库名称 | 版本 | 授权协议 | 用途 |
+|-------|------|---------|------|
+| Flask | 2.3.x | BSD | Python Web框架 |
+| SQLAlchemy | 2.0.x | MIT | ORM框架 |
+| PyJWT | 2.8.x | MIT | JWT认证 |
+| Hilt | 2.48 | Apache 2.0 | Android依赖注入 |
+| Room | 2.6.x | Apache 2.0 | Android数据库 |
+| Retrofit | 2.9.x | Apache 2.0 | Android网络请求 |
+| uni-ui | 1.4.x | Apache 2.0 | Uniapp UI组件库 |</p>
+<h3>团队成员签名</h3>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">姓名</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">学号</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">签名</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">日期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">张顺</td>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">倪洋</td>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+</tr>
+</tbody>
+</table>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h2>📎 附件清单</h2>
+<p><strong>必须附件</strong>：
+- [ ] 项目源代码
+- [ ] 各平台安装包
+- [ ] 系统架构图
+- [ ] 数据库ER图
+- [ ] API文档
+- [ ] 部署文档
+- [ ] 用户手册
+- [ ] 演示视频</p>
+<p><strong>可选附件</strong>：
+- [ ] 需求文档
+- [ ] 设计稿
+- [ ] 测试报告
+- [ ] 性能测试数据
+- [ ] 用户反馈记录
+- [ ] 其他补充材料</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<p><strong>报告提交方式</strong>：
+- □ 打印稿提交（每位成员签名）
+- □ 电子稿提交（每位成员电子签名）</p>
+<p><strong>⚠️ 提交注意事项</strong>：
+1. <strong>每位成员独立提交</strong>：小组相同，但每人必须独立整合和提交
+2. <strong>技术文档准确性</strong>：所有技术栈、架构、功能描述必须真实准确
+3. <strong>独立签名</strong>：每位成员必须亲自签名，不得代签
+4. <strong>团队信息一致</strong>：团队成员和技术栈分配必须与实际一致
+5. <strong>严禁抄袭</strong>：发现直接复制他人报告，扣除本报告全部分值
+6. <strong>严禁篡改</strong>：发现修改项目技术信息，扣除本报告全部分值</p>
+<p><strong>报告提交时间</strong>：<strong><em>_</em></strong><strong><em>_</em></strong><em><br />
+<strong>报告版本</strong>：v1.3（最终版）<br />
+<strong>项目负责人</strong>：<strong><em>_</em></strong><strong><em>_</em></strong></em></p>
+<p><strong>版本更新说明</strong>：
+- v1.3：增加重要警告：四份报告必须全部提交，否则大作业成绩0分
+- v1.2：增加课程考核成绩汇总表（大作业占50%，四项各1/4）
+- v1.1：增加个人整合要求和扣分警告
+- v1.0：初始版本</p>
+        <div class="footer">
+            <p>ThermoGuard 智能温控监控系统</p>
+        </div>
+    </div>
+</body>
+</html>

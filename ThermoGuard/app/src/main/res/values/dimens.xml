@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="card_corner_radius">8dp</dimen>
+    <dimen name="dialog_corner_radius">16dp</dimen>
+    <dimen name="button_corner_radius">4dp</dimen>
+    <dimen name="card_elevation">4dp</dimen>
+    <dimen name="sensor_card_width">140dp</dimen>
+    <dimen name="sensor_card_height">180dp</dimen>
+    <dimen name="thermometer_size">280dp</dimen>
+    <dimen name="sparkline_height">50dp</dimen>
+    <dimen name="text_title">20sp</dimen>
+    <dimen name="text_subtitle">16sp</dimen>
+    <dimen name="text_body">14sp</dimen>
+    <dimen name="text_caption">12sp</dimen>
+    <dimen name="text_temp_large">48sp</dimen>
+    <dimen name="text_temp_medium">32sp</dimen>
+    <dimen name="scene_button_height">64dp</dimen>
+    <dimen name="status_dot_size">8dp</dimen>
+</resources>

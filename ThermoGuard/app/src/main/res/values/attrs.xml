@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="ThermometerView">
+        <attr name="minTemp" format="float" />
+        <attr name="maxTemp" format="float" />
+        <attr name="arcStartAngle" format="float" />
+        <attr name="arcSweepAngle" format="float" />
+        <attr name="arcWidth" format="dimension" />
+        <attr name="pointerWidth" format="dimension" />
+        <attr name="pointerLength" format="dimension" />
+    </declare-styleable>
+
+    <declare-styleable name="SparkLineView">
+        <attr name="lineColor" format="color" />
+        <attr name="lineWidth" format="dimension" />
+        <attr name="dotRadius" format="dimension" />
+        <attr name="showDots" format="boolean" />
+        <attr name="showFill" format="boolean" />
+        <attr name="fillAlpha" format="integer" />
+    </declare-styleable>
+</resources>

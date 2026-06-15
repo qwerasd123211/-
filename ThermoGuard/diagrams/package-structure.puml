@@ -1,0 +1,23 @@
+@startuml
+left to right direction
+skinparam packageBorderColor #333
+skinparam packageBackgroundColor #FAFAFA
+skinparam componentBackgroundColor #F0F0F0
+
+package "com.thermoguard.app" {
+  frame "UI" { [Login] [Dashboard] [Alert] [Settings] [Chat] [UserCenter] [History] [Scenario] [SensorCard] }
+  frame "ViewModel" { [DashboardVM] [ChatVM] [AlertVM] }
+  frame "Service" { [TempMonitor] [AlertNotify] [AlertSound] }
+  frame "Repository" { [SensorRepo] [AlertRepo] [PreferenceRepo] }
+  frame "Data" {
+    frame "Room DB" { [Database] [SensorDao] [TempDao] [AlertDao] }
+    frame "Remote" { [Sync] [ChatAPI] [Weather] }
+    frame "Mock" { [MockData] }
+    [Preferences]
+  }
+  frame "AI" { [ChatAssistant] }
+  frame "Widget" { [Thermometer] [Scroll] [SparkLine] }
+  frame "Util" { [Constants] [AlertLevel] }
+  frame "DI" { [AppModule] [DBModule] }
+}
+@enduml

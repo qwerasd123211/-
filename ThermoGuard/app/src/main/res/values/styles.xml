@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="ThermometerDefault">
+        <item name="minTemp">-20</item>
+        <item name="maxTemp">80</item>
+        <item name="arcStartAngle">135</item>
+        <item name="arcSweepAngle">270</item>
+        <item name="arcWidth">24dp</item>
+        <item name="pointerWidth">6dp</item>
+        <item name="pointerLength">60dp</item>
+    </style>
+
+    <style name="SparkLineDefault">
+        <item name="lineColor">@color/cyber_teal</item>
+        <item name="lineWidth">2dp</item>
+        <item name="dotRadius">2.5dp</item>
+        <item name="showFill">true</item>
+        <item name="fillAlpha">30</item>
+    </style>
+</resources>

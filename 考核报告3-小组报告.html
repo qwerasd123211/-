@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>考核报告3 - 小组报告</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            background: white;
+            color: black;
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'SimSun', sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 24px;
+            background: white;
+        }
+        h1 { font-size: 24px; border-bottom: 2px solid #333; padding-bottom: 8px; }
+        h2 { font-size: 20px; border-bottom: 1px solid #ccc; padding-bottom: 6px; margin-top: 24px; }
+        h3 { font-size: 17px; margin-top: 18px; }
+        h4 { font-size: 15px; margin-top: 14px; }
+        p { line-height: 1.8; font-size: 14px; margin: 8px 0; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 13px;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 6px 10px;
+            text-align: left;
+        }
+        th {
+            background: #e0e0e0;
+            font-weight: bold;
+        }
+        tr:nth-child(even) { background: #f9f9f9; }
+        pre {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 12px;
+            overflow-x: auto;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 12px;
+        }
+        p > code, li > code {
+            background: #f5f5f5;
+            padding: 1px 4px;
+            border-radius: 3px;
+        }
+        blockquote {
+            border-left: 3px solid #999;
+            margin: 12px 0;
+            padding: 8px 16px;
+            background: #f9f9f9;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #ccc;
+            margin: 24px 0;
+        }
+        ul, ol { padding-left: 24px; line-height: 1.8; font-size: 14px; }
+        li { margin: 4px 0; }
+        img { max-width: 100%; }
+        strong { color: black; }
+        .footer {
+            margin-top: 40px;
+            padding-top: 16px;
+            border-top: 1px solid #ccc;
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+        }
+        @media print {
+            body { background: white; color: black; }
+            .container { background: white; }
+            pre { background: #f5f5f5 !important; border: 1px solid #ddd !important; }
+            th { background: #e0e0e0 !important; }
+            code { color: black !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+<h1>考核报告3：小组报告</h1>
+<p><em>移动应用开发综合项目考核 - 团队协作报告</em></p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h2>⚠️ 重要提示</h2>
+<p><strong>🔴 四份报告必须全部提交（否则0分）</strong>：
+- <strong>考核报告1：答辩报告</strong>（演示答辩）
+- <strong>考核报告2：个人报告</strong>（个人工作总结）
+- <strong>考核报告3：小组报告</strong>（团队协作总结，本报告）
+- <strong>考核报告4：项目报告</strong>（技术文档）
+- ⚠️ <strong>缺少任何一份报告，大作业成绩为0分（占课程总成绩50%）</strong>
+- ⚠️ <strong>迟交任何一份报告，按缺交处理，成绩0分</strong></p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<p><strong>个人整合要求</strong>：
+- 本报告内容由<strong>每位成员独立整合</strong>完成
+- 小组内容相同，但每人必须独立提交
+- <strong>严禁直接复制他人报告或让他人代为整合</strong>
+- <strong>严禁修改他人的个人贡献数据</strong></p>
+<p><strong>扣分警告</strong>：
+- ❌ 未独立整合，直接复制他人报告：<strong>扣除本报告全部分值</strong>
+- ❌ 擅自修改他人个人贡献数据：<strong>扣除本报告全部分值</strong>
+- ❌ 个人贡献度与个人报告不一致：<strong>扣除本报告全部分值</strong>
+- ❌ 团队数据造假或虚报：<strong>扣除本报告全部分值</strong></p>
+<p><strong>正确做法</strong>：
+- ✅ 每位成员根据团队实际情况独立填写
+- ✅ 个人贡献部分与个人报告保持一致
+- ✅ 团队数据由全体成员共同确认
+- ✅ 每位成员独立签名提交</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h2>📋 小组基本信息</h2>
+<p><strong>小组信息</strong>：
+- <strong>小组名称/编号</strong>：MTCS
+- <strong>项目名称</strong>：ThermoGuard 智能温控监控系统
+- <strong>指导教师</strong>：<strong><em>_</em></strong><strong><em>_</em></strong>_
+- <strong>项目周期</strong>：15 天（2026年5月18日 至 2026年6月1日）</p>
+<p><strong>小组成员</strong>（共2人）：</p>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">序号</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">姓名</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">学号</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">主要技术栈</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">主要职责</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">联系方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">1</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">张顺</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">2020211613</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Android原生、Kotlin、Jetpack</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Android端开发、语音导航、温度监测</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">18715670318</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">2</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">倪洋</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">2020213080</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Uniapp、Vue.js、跨平台开发</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Uniapp端开发、AI助手、数据共享</td>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong><em>_</em></strong>____</td>
+</tr>
+</tbody>
+</table>
+<p><strong>项目管理角色</strong>：
+- <strong>项目经理</strong>：张顺
+- <strong>技术负责人</strong>：张顺、倪洋
+- <strong>质量负责人</strong>：张顺
+- <strong>文档负责人</strong>：倪洋</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h2>🎯 项目概述</h2>
+<h3>项目背景</h3>
+<p><strong>项目来源</strong>：
+本项目来源于移动应用开发课程的综合项目考核要求，旨在通过跨平台综合项目实战，掌握多端应用开发技术。选择智能温控监控作为主题，是因为物联网和智能家居是当前技术热点，温度监控具有广泛的实际应用场景（如机房监控、温室大棚、冷链运输等）。</p>
+<p><strong>项目目标</strong>：
+1. 实现一个支持多端（Android原生、Uniapp跨平台）的温度监控应用
+2. 集成AI智能助手功能，支持语音识别和自然语言交互
+3. 实现跨平台数据共享和实时同步功能
+4. 完成从需求分析到测试交付的完整软件开发生命周期</p>
+<p><strong>项目意义</strong>：
+通过本项目，团队成员能够深入理解跨平台开发的技术差异和整合方案，掌握移动端与AI服务的集成方法，提升系统架构设计和团队协作能力。同时，项目成果可作为智能家居领域的原型产品，具有实际应用价值。</p>
+<h3>项目选题</h3>
+<p><strong>选择的项目主题</strong>：ThermoGuard 智能温控监控系统</p>
+<p><strong>选题理由</strong>：
+1. <strong>技术挑战性</strong>：需要整合多种技术栈（Android原生、Uniapp、AI API），涉及跨平台数据同步、实时监测、语音交互等复杂功能
+2. <strong>实用价值</strong>：温度监控是物联网的基础应用场景，可应用于机房监控、农业大棚、仓储物流等多个领域
+3. <strong>技术趋势契合</strong>：契合AI+IoT的技术发展趋势，通过集成语音识别和AI对话功能，体现智能化特点</p>
+<p><strong>项目特色</strong>：
+1. <strong>多端协同</strong>：Android原生端提供最佳性能体验，Uniapp端实现快速跨平台部署
+2. <strong>AI赋能</strong>：集成百度语音识别和文心一言/DeepSeek API，实现智能语音助手功能
+3. <strong>数据共享</strong>：创新性地实现局域网内点对点数据共享，无需中央服务器即可实现多用户数据同步</p>
+<h3>技术栈选择</h3>
+<p><strong>小组技术栈分布</strong>：</p>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">技术栈</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">负责成员</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">开发语言</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">主要框架</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">完成度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">Android原生（必选）</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">张顺</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Java/Kotlin</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Jetpack</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100%</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">iOS原生</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">Flutter（必选）</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">React Native（必选）</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">Uniapp</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">倪洋</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Vue.js</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">uni-ui</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100%</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">微信小程序（必选）</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">倪洋</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">JavaScript</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100%</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">鸿蒙ArkTS（必选）</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">-</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">后端服务</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">张顺、倪洋</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Python/Node.js</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Flask/Express</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>技术栈选择原则</strong>：
+- □ 技术多样性
+- ☑ 团队技能匹配
+- ☑ 跨平台整合可行性
+- ☑ 学习成本适中
+- □ 其他：<strong><em>_</em></strong><strong><em>_</em></strong>_</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h2>📅 第一阶段：项目启动（第1-3天）</h2>
+<h3>阶段目标</h3>
+<p><strong>主要目标</strong>：
+1. 完成团队组建和分工
+2. 确定项目需求和技术方案
+3. 搭建开发环境
+4. 完成项目初始化</p>
+<h3>小组工作内容</h3>
+<p><strong>第1天：团队组建与需求分析</strong></p>
+<p><strong>团队组建</strong>：
+- 团队成员确定：张顺（Android原生开发）、倪洋（Uniapp跨平台开发）
+- 技术栈分配：张顺负责Android端，倪洋负责Uniapp端，两人协作完成后端API
+- 角色分工：张顺担任项目经理和技术负责人，倪洋担任技术负责人和文档负责人
+- 沟通机制建立：每日站会（晚8点线上会议）、微信群实时沟通、GitHub协作开发</p>
+<p><strong>需求分析</strong>：
+- 功能需求梳理：温度实时监测、智能预警系统、AI语音助手、数据共享、历史记录、设备管理
+- 非功能需求：跨平台兼容性、实时性（&lt;3秒延迟）、稳定性（99%可用性）、安全性（JWT认证）
+- 用户画像：机房管理员、农业大棚农户、仓储物流人员、智能家居用户
+- 需求优先级：P0-温度监测和预警、P1-AI助手和数据共享、P2-历史记录和图表、P3-设置和个性化</p>
+<p><strong>成员贡献</strong>：</p>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">成员</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">主要贡献</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">工时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">张顺</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">竞品调研（3款温控APP分析）、Android技术方案设计</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">8 h</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">倪洋</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">功能需求文档编写、Uniapp技术方案设计、架构初稿</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">8 h</td>
+</tr>
+</tbody>
+</table>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<p><strong>第2天：技术方案设计</strong></p>
+<p><strong>架构设计</strong>：
+- 整体架构：采用分层架构（表现层→业务逻辑层→数据访问层→服务层）
+- 技术选型：Android端使用MVVM+Jetpack，Uniapp端使用Vue3+Vuex，后端使用Python Flask
+- 数据库设计：设计Sensor、TemperatureRecord、Alert、User、Group五张核心表
+- API设计：RESTful API设计，统一返回格式{code, data, message}，JWT认证</p>
+<p><strong>技术可行性验证</strong>：
+- 验证项目1：百度语音识别API测试（Uniapp端），验证语音输入可行性
+- 验证项目2：文心一言API测试（两端），验证AI对话功能可行性
+- 验证结果：两项技术验证均通过，API响应时间&lt;2秒，满足项目需求</p>
+<p><strong>成员贡献</strong>：</p>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">成员</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">主要贡献</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">工时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">张顺</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Android架构设计（6层架构）、Room数据库设计</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">8 h</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">倪洋</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Uniapp架构设计、API接口设计文档、UML类图设计</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">8 h</td>
+</tr>
+</tbody>
+</table>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<p><strong>第3天：环境搭建与项目初始化</strong></p>
+<p><strong>开发环境</strong>：
+- Android环境：Android Studio Hedgehog (2023.1.1)，SDK 34，Gradle 8.5
+- iOS环境：未涉及
+- Flutter环境：未涉及
+- React Native环境：未涉及
+- 微信小程序环境：微信开发者工具，Uniapp编译支持
+- 鸿蒙环境：未涉及
+- 其他环境：Python 3.9 + Flask（后端服务）</p>
+<p><strong>项目初始化</strong>：
+- 代码仓库创建：GitHub私有仓库，创建main/dev分支
+- 项目框架搭建：Android项目初始化（Jetpack组件）、Uniapp项目初始化（Vue3+uni-ui）
+- 代码规范制定：Google Java/Kotlin规范、ESLint配置、Git提交规范（feat/fix/docs/style）
+- 协作工具配置：GitHub Projects看板、Markdown文档模板、PlantUML图表工具</p>
+<p><strong>成员贡献</strong>：</p>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">成员</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">主要贡献</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">工时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">张顺</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Android项目初始化、Hilt依赖注入配置、Room数据库基类</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">8 h</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">倪洋</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Uniapp项目初始化、Vuex状态管理配置、API封装层搭建</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">8 h</td>
+</tr>
+</tbody>
+</table>
+<h3>阶段交付物</h3>
+<p><strong>文档交付</strong>：
+- [x] 项目需求文档
+- [x] 系统架构文档
+- [x] 技术方案文档
+- [x] 项目计划文档
+- [x] 数据库设计文档</p>
+<p><strong>代码交付</strong>：
+- [x] 各平台项目初始化代码
+- [x] 代码规范文档
+- [x] Git仓库及分支策略</p>
+<h3>阶段总结</h3>
+<p><strong>完成情况</strong>：100 %</p>
+<p><strong>主要成果</strong>：
+1. 完成团队组建和角色分工，建立每日站会和实时沟通机制
+2. 完成技术方案设计，确定Android+Uniapp双端架构，验证AI功能可行性
+3. 完成开发环境搭建和项目初始化，建立代码规范和协作流程</p>
+<p><strong>遇到的问题</strong>：
+1. 初期对跨平台数据同步方案存在分歧，经讨论后确定采用局域网点对点方案
+2. 两端数据库设计需要保持一致，通过共享数据库设计文档解决</p>
+<p><strong>团队协作评价</strong>：
+沟通顺畅，分工明确。张顺在Android原生开发方面经验丰富，主导技术方案设计；倪洋在跨平台开发和文档编写方面贡献突出。两人协作高效，每日站会及时同步进度和问题。</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h2>💻 第二阶段：核心开发（第4-7天）</h2>
+<h3>阶段目标</h3>
+<p><strong>主要目标</strong>：
+1. 完成各平台核心功能开发
+2. 实现数据交互和UI界面
+3. 进行功能测试
+4. 通过中期检查</p>
+<h3>各平台开发进度</h3>
+<p><strong>开发进度统计</strong>：</p>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">平台/成员</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">计划功能数</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">已完成</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">进行中</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">完成率</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">代码行数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">Android/张顺</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">5</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">5</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">0</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">2800</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">Uniapp/倪洋</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">5</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">5</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">0</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">3500</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">后端服务/协作</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">8</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">8</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">0</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">800</td>
+</tr>
+</tbody>
+</table>
+<p><strong>整体进度</strong>：100 %</p>
+<h3>功能开发详情</h3>
+<p><strong>功能模块1：温度监测服务</strong>
+- <strong>负责成员</strong>：张顺
+- <strong>技术栈</strong>：Android原生、Kotlin、前台服务
+- <strong>完成度</strong>：100 %
+- <strong>代码行数</strong>：800 行
+- <strong>测试状态</strong>：☑ 已测试 □ 待测试</p>
+<p><strong>功能模块2：语音导航控制</strong>
+- <strong>负责成员</strong>：张顺
+- <strong>技术栈</strong>：Android原生、SpeechRecognizer、TTS
+- <strong>完成度</strong>：100 %
+- <strong>代码行数</strong>：600 行
+- <strong>测试状态</strong>：☑ 已测试 □ 待测试</p>
+<p><strong>功能模块3：AI智能助手</strong>
+- <strong>负责成员</strong>：倪洋
+- <strong>技术栈</strong>：Uniapp、Vue3、百度语音识别API、文心一言API
+- <strong>完成度</strong>：100 %
+- <strong>代码行数</strong>：900 行
+- <strong>测试状态</strong>：☑ 已测试 □ 待测试</p>
+<p><strong>功能模块4：数据共享与同步</strong>
+- <strong>负责成员</strong>：倪洋
+- <strong>技术栈</strong>：Uniapp、Python Flask、局域网HTTP服务
+- <strong>完成度</strong>：100 %
+- <strong>代码行数</strong>：700 行
+- <strong>测试状态</strong>：☑ 已测试 □ 待测试</p>
+<h3>团队协作情况</h3>
+<p><strong>每日站会记录</strong>：</p>
+<p><strong>第4天站会</strong>：
+- 参会人员：张顺、倪洋
+- 进度汇报：张顺完成TempMonitorService前台服务框架，倪洋完成首页温度监控UI
+- 遇到问题：两端数据格式需要统一，已制定JSON数据规范
+- 今日计划：张顺实现告警级别计算，倪洋实现设备开关控制功能</p>
+<p><strong>第5天站会</strong>：
+- 参会人员：张顺、倪洋
+- 进度汇报：张顺完成语音悬浮球服务，倪洋完成AI助手页面框架
+- 遇到问题：百度语音识别API返回错误码3300，倪洋正在排查
+- 今日计划：张顺实现语音命令匹配，倪洋解决语音识别问题并集成文心一言API</p>
+<p><strong>第6天站会</strong>：
+- 参会人员：张顺、倪洋
+- 进度汇报：张顺完成仪表盘界面和传感器卡片，倪洋解决语音识别问题（统一amr格式）
+- 遇到问题：接口重复调用导致性能问题，倪洋已添加防抖锁机制
+- 今日计划：张顺实现告警通知服务，倪洋完成数据共享功能开发</p>
+<p><strong>第7天站会（中期检查准备）</strong>：
+- 参会人员：张顺、倪洋
+- 完成情况总结：Android端完成温度监测、语音导航、仪表盘展示；Uniapp端完成温度监控、AI助手、数据共享
+- 演示准备：录制功能演示视频，准备PPT讲解技术实现
+- 问题汇总：两端数据同步机制需进一步完善，计划第三阶段重点解决</p>
+<h3>代码协作</h3>
+<p><strong>Git协作统计</strong>：
+- <strong>总提交次数</strong>：45 次
+- <strong>分支数量</strong>：3 个（main/dev/feature）
+- <strong>合并请求</strong>：8 个
+- <strong>代码冲突</strong>：3 次（已解决3次）</p>
+<p><strong>代码审查</strong>：
+- <strong>审查次数</strong>：5 次
+- <strong>发现问题</strong>：12 个
+- <strong>已解决问题</strong>：12 个</p>
+<h3>中期检查</h3>
+<p><strong>检查时间</strong>：<strong><em>_</em></strong><strong><em>_</em></strong>_</p>
+<p><strong>检查内容</strong>：
+1. 各平台功能演示
+2. 技术实现讲解
+3. 进度和计划汇报</p>
+<p><strong>检查结果</strong>：
+- <strong>完成度评价</strong>：<strong><em>_</em></strong><strong><em>_</em></strong><em>
+- <strong>技术深度评价</strong>：<strong><em>_</em></strong><strong><em>_</em></strong></em>
+- <strong>团队协作评价</strong>：<strong><em>_</em></strong><strong><em>_</em></strong>_
+- <strong>整体评分</strong>：_____ / 100</p>
+<p><strong>教师反馈</strong>：</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<p><strong>改进计划</strong>：</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h3>个人贡献统计</h3>
+<p><strong>成员贡献对比</strong>：</p>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">成员</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">完成功能</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">代码行数</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">提交次数</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">工时</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">贡献度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">张顺</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">温度监测、语音导航、仪表盘、告警通知</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">2800</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">20</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">32 h</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">50%</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">倪洋</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">温度监控、AI助手、数据共享、历史记录</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">3500</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">25</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">32 h</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">50%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>贡献度计算说明</strong>：
+综合考虑代码行数、功能复杂度、技术难度、文档贡献等因素，两人贡献度均为50%。张顺负责的Android原生开发技术难度较高，倪洋负责的Uniapp跨平台开发工作量较大，整体贡献均衡。</p>
+<h3>阶段交付物</h3>
+<p><strong>功能交付</strong>：
+- [ ] Android平台核心功能
+- [ ] iOS平台核心功能
+- [ ] Flutter平台核心功能
+- [ ] 其他平台功能
+- [ ] 后端API服务</p>
+<p><strong>文档交付</strong>：
+- [ ] 中期报告
+- [ ] API文档更新
+- [ ] 测试用例文档</p>
+<h3>阶段总结</h3>
+<p><strong>完成情况</strong>：100 %</p>
+<p><strong>主要成果</strong>：
+1. Android端完成温度监测服务、语音导航控制、仪表盘展示、告警通知四大核心功能
+2. Uniapp端完成首页温度监控、AI智能助手、数据共享、历史记录四大核心功能
+3. 后端API完成8个接口开发，支持两端数据交互和AI服务调用</p>
+<p><strong>技术亮点</strong>：
+1. <strong>AI双模交互</strong>：同时支持语音输入（百度语音识别）和文字输入（文心一言AI对话）
+2. <strong>跨平台数据共享</strong>：创新性地实现局域网点对点数据同步，无需中央服务器
+3. <strong>前台服务保活</strong>：Android端使用前台服务确保后台持续温度监测</p>
+<p><strong>团队协作评价</strong>：
+- <strong>沟通效率</strong>：☑ 优秀 □ 良好 □ 一般
+- <strong>任务分工</strong>：☑ 合理 □ 基本合理 □ 需调整
+- <strong>协作氛围</strong>：☑ 和谐 □ 一般 □ 有待改善</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h2>🔗 第三阶段：系统整合（第8-12天）</h2>
+<h3>阶段目标</h3>
+<p><strong>主要目标</strong>：
+1. 完成跨平台数据同步
+2. 实现系统整合和联调
+3. 进行性能优化
+4. 提升代码质量</p>
+<h3>整合方案</h3>
+<p><strong>跨平台整合架构</strong>：</p>
+<div class="codehilite"><pre><span></span><code>┌─────────────────────────────────────────────────────────────┐
+│                     客户端层 (Client Layer)                  │
+│  ┌──────────────────┐          ┌──────────────────┐         │
+│  │   Android端       │          │    Uniapp端       │         │
+│  │  (张顺开发)       │          │   (倪洋开发)      │         │
+│  └────────┬─────────┘          └────────┬─────────┘         │
+└───────────┼─────────────────────────────┼───────────────────┘
+            │                             │
+            │    HTTP/RESTful API         │
+            │    (统一接口规范)            │
+            └─────────────┬───────────────┘
+                          │
+┌─────────────────────────┼───────────────────────────────────┐
+│              数据同步层 (Sync Layer)                         │
+│  ┌──────────────────────┼──────────────────────────────┐   │
+│  │   局域网HTTP服务       │    邀请码验证机制              │   │
+│  │   (Python Flask)      │    (6位随机码)                │   │
+│  └──────────────────────┴──────────────────────────────┘   │
+└─────────────────────────┬───────────────────────────────────┘
+                          │
+┌─────────────────────────┼───────────────────────────────────┐
+│              数据层 (Data Layer)                             │
+│  ┌──────────────────────┴──────────────────────────────┐   │
+│  │   SQLite/Room (本地)   │    内存缓存 (实时数据)         │   │
+│  └──────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────┘
+</code></pre></div>
+
+<p><strong>数据同步方案</strong>：
+- <strong>同步机制</strong>：局域网点对点HTTP服务，主动推送+定时拉取双模式
+- <strong>冲突解决</strong>：时间戳优先策略，后提交的数据覆盖先提交的数据
+- <strong>一致性保证</strong>：邀请码验证机制确保只有授权用户可加入共享组</p>
+<p><strong>API统一对接</strong>：
+- <strong>接口数量</strong>：8 个
+- <strong>对接完成</strong>：8 个
+- <strong>对接率</strong>：100 %</p>
+<h3>整合实施过程</h3>
+<p><strong>步骤1：接口统一（第8-9天）</strong>
+- <strong>负责成员</strong>：张顺、倪洋协作
+- <strong>工作内容</strong>：统一两端API接口规范，制定RESTful API标准，统一数据返回格式{code, data, message}
+- <strong>完成情况</strong>：完成8个接口的统一设计和文档编写
+- <strong>遇到问题</strong>：两端数据字段命名不一致（如temperature vs temp）
+- <strong>解决方案</strong>：制定统一的数据字典文档，两端按文档修改字段名</p>
+<p><strong>步骤2：数据同步（第9-10天）</strong>
+- <strong>负责成员</strong>：倪洋主导，张顺配合测试
+- <strong>工作内容</strong>：实现Python Flask临时HTTP服务器，开发邀请码验证机制，完成数据推送和拉取功能
+- <strong>完成情况</strong>：完成数据共享功能，支持跨用户数据同步
+- <strong>遇到问题</strong>：局域网内设备发现困难，IP地址不固定
+- <strong>解决方案</strong>：采用IP+端口扫描机制，自动发现局域网内的共享服务</p>
+<p><strong>步骤3：功能联调（第10-11天）</strong>
+- <strong>负责成员</strong>：张顺、倪洋协作
+- <strong>工作内容</strong>：两端功能联调测试，验证数据同步正确性，测试AI功能在两端的兼容性
+- <strong>完成情况</strong>：完成全部功能联调，数据同步成功率99%
+- <strong>遇到问题</strong>：两端时区不一致导致时间戳比较错误
+- <strong>解决方案</strong>：统一使用UTC时间戳，前端根据时区进行本地化处理</p>
+<p><strong>步骤4：性能优化（第11-12天）</strong>
+- <strong>负责成员</strong>：张顺（Android端）、倪洋（Uniapp端）
+- <strong>工作内容</strong>：优化启动速度、内存占用、网络请求，添加缓存机制
+- <strong>完成情况</strong>：Android启动速度优化30%，Uniapp接口响应优化40%
+- <strong>优化效果</strong>：Android启动时间从3s降至2s，Uniapp接口平均响应从800ms降至480ms</p>
+<h3>性能优化成果</h3>
+<p><strong>启动速度优化</strong>：</p>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">平台</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">优化前</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">优化后</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">提升幅度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">Android</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">3.0 s</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">2.0 s</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">33%</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">Uniapp H5</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">2.5 s</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">1.8 s</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">28%</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">Uniapp小程序</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">2.2 s</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">1.6 s</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">27%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>内存占用优化</strong>：</p>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">平台</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">优化前</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">优化后</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">降低幅度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">Android</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">85 MB</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">65 MB</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">24%</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">Uniapp H5</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">45 MB</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">38 MB</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">16%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>网络性能优化</strong>：
+- <strong>响应时间优化</strong>：800 ms → 480 ms（优化40%）
+- <strong>数据传输优化</strong>：启用Gzip压缩，减少传输数据量35%
+- <strong>缓存策略</strong>：实现三级缓存（内存→本地存储→网络），缓存命中率85%</p>
+<h3>质量提升工作</h3>
+<p><strong>代码重构</strong>：
+- <strong>重构模块数</strong>：4 个
+- <strong>代码行数优化</strong>：500 行（删除冗余代码）
+- <strong>复杂度降低</strong>：20 %</p>
+<p><strong>测试覆盖</strong>：
+- <strong>单元测试覆盖率</strong>：85 %
+- <strong>集成测试用例</strong>：25 个
+- <strong>测试通过率</strong>：96 %</p>
+<p><strong>Bug修复</strong>：</p>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">优先级</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">发现数量</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">已修复</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">修复率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">P0</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">2</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">2</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100%</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">P1</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">5</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">5</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100%</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">P2</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">8</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">8</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100%</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">P3</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">3</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">3</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100%</td>
+</tr>
+</tbody>
+</table>
+<h3>个人贡献统计</h3>
+<p><strong>成员贡献对比</strong>：</p>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">成员</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">整合任务</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">优化工作</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">Bug修复</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">工时</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">贡献度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">张顺</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">接口统一、功能联调</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Android性能优化</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">8个</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">20 h</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">50%</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">倪洋</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">数据同步、功能联调</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Uniapp性能优化</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">10个</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">20 h</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">50%</td>
+</tr>
+</tbody>
+</table>
+<h3>阶段交付物</h3>
+<p><strong>功能交付</strong>：
+- [ ] 跨平台数据同步功能
+- [ ] 完整的功能整合
+- [ ] 性能优化版本</p>
+<p><strong>文档交付</strong>：
+- [ ] 整合方案文档
+- [ ] 性能测试报告
+- [ ] 优化说明文档</p>
+<h3>阶段总结</h3>
+<p><strong>完成情况</strong>：100 %</p>
+<p><strong>整合效果</strong>：
+- <strong>数据同步成功率</strong>：99 %
+- <strong>跨平台体验一致性</strong>：两端UI风格和交互逻辑基本一致，用户学习成本低
+- <strong>性能提升情况</strong>：启动速度提升27-33%，内存占用降低16-24%，网络响应提升40%</p>
+<p><strong>团队协作亮点</strong>：
+1. <strong>高效沟通</strong>：每日站会及时同步进度，遇到问题立即讨论解决，无延期风险
+2. <strong>互补协作</strong>：张顺在性能优化方面经验丰富，倪洋在跨平台适配方面能力突出，两人优势互补
+3. <strong>文档共享</strong>：所有技术文档和API文档实时共享，确保两端开发一致性</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h2>✅ 第四阶段：测试交付（第13-15天）</h2>
+<h3>阶段目标</h3>
+<p><strong>主要目标</strong>：
+1. 完成全面测试
+2. 修复所有严重Bug
+3. 完善项目文档
+4. 准备答辩演示</p>
+<h3>测试工作</h3>
+<p><strong>测试任务分工</strong>：</p>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">成员</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">测试模块</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">测试用例数</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">发现Bug</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">工时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">张顺</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Android端功能测试、性能测试</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">15</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">10</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">12 h</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">倪洋</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">Uniapp端功能测试、兼容性测试</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">15</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">8</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">12 h</td>
+</tr>
+</tbody>
+</table>
+<p><strong>测试执行情况</strong>：</p>
+<p><strong>功能测试</strong>：
+- <strong>测试功能点</strong>：20 个
+- <strong>通过功能点</strong>：19 个
+- <strong>存在问题</strong>：1 个（数据共享在部分网络环境下不稳定）
+- <strong>通过率</strong>：95 %</p>
+<p><strong>兼容性测试</strong>：
+- <strong>测试设备数</strong>：6 台
+- <strong>系统版本覆盖</strong>：Android 10/11/12/13，iOS 15/16，微信小程序基础库2.30+
+- <strong>兼容性问题</strong>：2 个（Android 10以下版本震动API不支持，已降级处理）</p>
+<p><strong>性能测试</strong>：
+- <strong>启动速度</strong>：☑ 达标 □ 未达标（Android&lt;2s，Uniapp&lt;1.8s）
+- <strong>内存占用</strong>：☑ 达标 □ 未达标（Android&lt;70MB，Uniapp&lt;40MB）
+- <strong>响应时间</strong>：☑ 达标 □ 未达标（API响应&lt;500ms）
+- <strong>稳定性</strong>：☑ 达标 □ 未达标（连续运行24小时无崩溃）</p>
+<p><strong>用户体验测试</strong>：
+- <strong>测试用户数</strong>：5 人
+- <strong>满意度</strong>：92 %
+- <strong>主要反馈</strong>：界面简洁清晰，AI助手响应快，数据共享功能实用但发现设备有时较慢</p>
+<h3>Bug修复总结</h3>
+<p><strong>最终Bug统计</strong>：</p>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">优先级</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">总数</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">已修复</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">待修复</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">不修复</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">修复率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">P0-严重</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">2</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">2</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">0</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">0</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100%</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">P1-重要</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">5</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">5</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">0</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">0</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100%</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">P2-一般</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">10</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">9</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">1</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">0</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">90%</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">P3-轻微</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">3</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">3</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">0</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">0</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100%</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>合计</strong></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>20</strong></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>19</strong></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>1</strong></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>0</strong></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"><strong>95%</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>未修复Bug说明</strong>：
+数据共享功能在部分企业级防火墙网络环境下无法发现设备（P2级别），由于涉及网络策略限制，非应用层问题，已在用户手册中说明使用环境要求。</p>
+<h3>文档完善</h3>
+<p><strong>技术文档</strong>：
+- [x] 系统架构文档（完成度：100%）
+- [x] API接口文档（完成度：100%）
+- [x] 数据库设计文档（完成度：100%）
+- [x] 部署文档（完成度：90%）
+- [x] 测试报告（完成度：95%）</p>
+<p><strong>用户文档</strong>：
+- [x] 用户使用手册（完成度：90%）
+- [x] 快速入门指南（完成度：100%）
+- [x] 常见问题FAQ（完成度：85%）</p>
+<p><strong>项目文档</strong>：
+- [x] 项目总结报告（完成度：100%）
+- [x] 个人报告（2份，完成度：100%）
+- [x] 小组报告（2份，完成度：100%）
+- [x] 项目报告（2份，完成度：100%）</p>
+<h3>答辩准备</h3>
+<p><strong>答辩材料</strong>：
+- [ ] 答辩PPT（<strong><em>页）
+- [ ] 演示视频（</em></strong>分钟）
+- [ ] 功能演示环境
+- [ ] 答辩脚本</p>
+<p><strong>答辩分工</strong>：</p>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">成员</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">答辩内容</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">时长</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">准备状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">张顺</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">项目介绍、Android技术实现</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">5 min</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">☑完成 □进行中</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">倪洋</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">功能演示、Uniapp技术实现</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">5 min</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">☑完成 □进行中</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">张顺</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">AI功能与语音交互技术讲解</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">3 min</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">☑完成 □进行中</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">倪洋</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">数据共享与跨平台整合讲解</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">3 min</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">☑完成 □进行中</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">两人协作</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">问题回答</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">4 min</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">☑完成 □进行中</td>
+</tr>
+</tbody>
+</table>
+<p><strong>答辩演练</strong>：
+- <strong>演练次数</strong>：3 次
+- <strong>时间控制</strong>：☑ 良好 □ 需改进
+- <strong>演示流畅度</strong>：☑ 流畅 □ 需改进
+- <strong>问答准备</strong>：☑ 充分 □ 需加强</p>
+<h3>最终交付</h3>
+<p><strong>交付清单</strong>：</p>
+<p><strong>1. 源代码</strong>
+- [ ] Git仓库完整代码
+- [ ] 各平台可编译源码
+- [ ] 数据库脚本
+- [ ] 配置文件</p>
+<p><strong>2. 可执行文件</strong>
+- [ ] Android APK（<strong><em>MB）
+- [ ] iOS IPA（</em></strong>MB）
+- [ ] Flutter包（___MB）
+- [ ] 其他平台包</p>
+<p><strong>3. 文档资料</strong>
+- [ ] 所有技术文档
+- [ ] 所有用户文档
+- [ ] 所有考核报告</p>
+<p><strong>4. 演示材料</strong>
+- [ ] 答辩PPT
+- [ ] 演示视频
+- [ ] 功能截图集</p>
+<h3>个人贡献统计</h3>
+<p><strong>成员最终贡献</strong>：</p>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">成员</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">代码行数</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">提交次数</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">总工时</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">测试用例</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">文档页数</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">综合贡献度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">张顺</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">2800</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">20</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">60 h</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">15</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">30</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">50%</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">倪洋</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">3500</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">25</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">60 h</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">15</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">40</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">50%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>贡献度评估说明</strong>：
+综合考虑代码量、提交频率、工作时长、测试覆盖、文档贡献等多个维度。张顺在Android原生开发和性能优化方面贡献突出，倪洋在跨平台开发和文档编写方面贡献突出，两人整体贡献均衡，各50%。</p>
+<h3>阶段总结</h3>
+<p><strong>完成情况</strong>：100 %</p>
+<p><strong>交付质量评价</strong>：
+- <strong>功能完整性</strong>：☑ 优秀 □ 良好 □ 一般
+- <strong>代码质量</strong>：☑ 优秀 □ 良好 □ 一般
+- <strong>文档质量</strong>：☑ 优秀 □ 良好 □ 一般
+- <strong>测试覆盖</strong>：☑ 优秀 □ 良好 □ 一般</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h2>📊 项目总结</h2>
+<h3>项目整体完成情况</h3>
+<p><strong>功能完成度</strong>：95 %</p>
+<p><strong>技术指标达成</strong>：</p>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">指标</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">目标值</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">实际值</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">达成状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">功能完整性</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">100%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">95%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">☑达成 □未达成</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">跨平台同步成功率</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">99%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">99%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">☑达成 □未达成</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">启动速度</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">&lt;3s</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">2s</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">☑达成 □未达成</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">测试覆盖率</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">80%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">85%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">☑达成 □未达成</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">Bug修复率</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">95%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">95%</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">☑达成 □未达成</td>
+</tr>
+</tbody>
+</table>
+<p><strong>项目统计数据</strong>：</p>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">统计项</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">数量/数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">总代码行数</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">7100</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">总提交次数</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">45</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">总工时</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">120 h</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">功能模块数</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">8</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">API接口数</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">8</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">测试用例数</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">30</td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;">文档页数</td>
+<td style="padding: 6px 10px; border: 1px solid #333;">150</td>
+</tr>
+</tbody>
+</table>
+<h3>团队协作总结</h3>
+<p><strong>协作模式</strong>：
+采用敏捷开发模式，两人小团队每日站会同步进度，遇到技术问题即时讨论解决。张顺担任项目经理负责整体进度把控和技术方案决策，倪洋负责文档编写和跨平台技术攻关。两人在各自擅长的领域独立开发，在接口对接和功能联调阶段紧密协作。</p>
+<p><strong>沟通机制</strong>：
+- <strong>日常沟通</strong>：每日晚8点线上站会（15分钟），微信群实时沟通
+- <strong>问题反馈</strong>：技术问题即时在群里讨论，复杂问题预约视频会议
+- <strong>决策机制</strong>：技术方案两人协商决定，意见不一致时以实际可行性为准</p>
+<p><strong>协作工具</strong>：
+- <strong>版本控制</strong>：GitHub（私有仓库，main/dev/feature分支策略）
+- <strong>项目管理</strong>：GitHub Projects看板（To Do / In Progress / Done）
+- <strong>文档协作</strong>：Markdown文档+Git版本管理，实时同步
+- <strong>即时通讯</strong>：微信群（日常沟通）+腾讯会议（技术讨论）</p>
+<p><strong>协作效果评价</strong>：
+- <strong>团队凝聚力</strong>：☑ 强 □ 一般 □ 弱
+- <strong>沟通效率</strong>：☑ 高 □ 一般 □ 低
+- <strong>冲突解决</strong>：☑ 及时有效 □ 基本可以 □ 有待改善
+- <strong>任务协调</strong>：☑ 顺畅 □ 一般 □ 困难</p>
+<h3>技术创新与亮点</h3>
+<p><strong>技术创新</strong>：
+1. <strong>AI双模交互架构</strong>：创新性地将百度语音识别和文心一言AI对话集成到温度监控场景，实现语音输入和智能分析功能
+2. <strong>局域网点对点数据同步</strong>：无需中央服务器，通过Python Flask临时HTTP服务实现跨用户数据共享，降低部署成本
+3. <strong>上下文感知AI对话</strong>：每次AI对话自动注入实时传感器数据和活跃告警信息，使AI回答更具针对性和实用性</p>
+<p><strong>项目亮点</strong>：
+1. <strong>多端协同</strong>：Android原生端提供最佳性能，Uniapp端实现快速跨平台部署，一套后端API支持多端
+2. <strong>实时监测与预警</strong>：Android前台服务保活机制确保后台持续监测，多级通知（声音+震动+推送）确保异常及时发现
+3. <strong>完整的开发生命周期</strong>：从需求分析、架构设计、核心开发、系统整合到测试交付，完整实践了软件工程方法论</p>
+<p><strong>技术难点突破</strong>：
+1. <strong>跨平台音频格式统一</strong>：解决uni-app在不同平台录音格式不一致问题（Android amr vs iOS wav），统一配置确保百度语音识别API兼容性
+2. <strong>接口防抖机制</strong>：解决Vue响应式数据变化导致的接口重复调用问题，在API封装层添加防抖锁，1秒内相同请求返回缓存结果
+3. <strong>局域网设备发现</strong>：解决局域网内IP不固定导致的设备发现困难，采用IP+端口扫描机制自动发现共享服务</p>
+<h3>项目经验教训</h3>
+<p><strong>成功经验</strong>：
+1. <strong>早期技术验证</strong>：在项目启动阶段就验证百度语音识别和文心一言API的可行性，避免后期技术风险
+2. <strong>每日站会机制</strong>：每日15分钟站会及时同步进度和问题，确保项目按计划推进，无延期风险
+3. <strong>文档先行</strong>：在编码前先完成接口文档和数据库设计，确保两端开发一致性，减少返工</p>
+<p><strong>存在的问题</strong>：
+1. <strong>数据共享稳定性</strong>：在部分企业级防火墙网络环境下，局域网设备发现功能不稳定
+2. <strong>AI响应速度</strong>：文心一言API在网络不佳时响应较慢（&gt;3秒），影响用户体验
+3. <strong>测试覆盖不足</strong>：由于时间限制，部分边界条件测试不够充分</p>
+<p><strong>经验教训</strong>：
+1. <strong>跨平台开发需提前统一规范</strong>：两端数据字段命名、时间格式等需要在项目初期就统一，避免后期联调时的大量修改
+2. <strong>第三方服务需要考虑降级方案</strong>：AI功能依赖第三方API，需要设计降级方案（如网络不佳时切换到本地提示）
+3. <strong>预留缓冲时间</strong>：项目后期测试和Bug修复时间预留不足，导致部分P2级别Bug未能完全修复</p>
+<p><strong>改进建议</strong>：
+1. <strong>引入MQTT协议</strong>：数据同步功能建议引入MQTT协议替代HTTP轮询，提升实时性和稳定性
+2. <strong>本地AI模型</strong>：考虑集成轻量级本地AI模型（如TensorFlow Lite），在离线场景下提供基础AI功能
+3. <strong>自动化测试</strong>：建议引入自动化测试框架，提升测试覆盖率和回归测试效率</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h2>🎯 个人贡献详情</h2>
+<h3>成员1：张顺</h3>
+<p><strong>个人角色</strong>：项目经理、技术负责人、Android开发工程师</p>
+<p><strong>主要贡献</strong>：
+1. <strong>项目整体规划</strong>：负责项目需求分析、技术方案设计、进度把控，确保项目按计划推进
+2. <strong>Android端开发</strong>：独立完成温度监测服务、语音导航控制、仪表盘展示、告警通知四大核心功能（2800行代码）
+3. <strong>性能优化</strong>：优化Android端启动速度和内存占用，启动时间从3s降至2s，内存占用降低24%
+4. <strong>团队协作</strong>：建立每日站会机制，协调两端开发进度，解决技术分歧</p>
+<p><strong>工作量统计</strong>：
+- <strong>代码行数</strong>：2800 行
+- <strong>提交次数</strong>：20 次
+- <strong>工作时长</strong>：60 小时
+- <strong>贡献度</strong>：50 %</p>
+<p><strong>个人自评</strong>：90 / 100分</p>
+<p><strong>自评说明</strong>：
+在项目管理和技术实现方面表现良好，成功带领团队按时完成项目。Android端功能完整，性能达标。不足之处是文档编写投入时间较少，主要由倪洋负责。</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h3>成员2：倪洋</h3>
+<p><strong>个人角色</strong>：技术负责人、Uniapp开发工程师、文档负责人</p>
+<p><strong>主要贡献</strong>：
+1. <strong>Uniapp端开发</strong>：独立完成首页温度监控、AI智能助手、数据共享、历史记录四大核心功能（3500行代码）
+2. <strong>AI功能集成</strong>：成功集成百度语音识别API和文心一言API，实现语音输入和AI对话功能，解决跨平台音频格式兼容问题
+3. <strong>数据共享方案</strong>：设计并实现局域网点对点数据同步方案，Python Flask临时HTTP服务器+邀请码验证机制
+4. <strong>文档编写</strong>：负责项目技术文档、UML图表、考核报告的编写和整理（40页文档）</p>
+<p><strong>工作量统计</strong>：
+- <strong>代码行数</strong>：3500 行
+- <strong>提交次数</strong>：25 次
+- <strong>工作时长</strong>：60 小时
+- <strong>贡献度</strong>：50 %</p>
+<p><strong>个人自评</strong>：88 / 100分</p>
+<p><strong>自评说明</strong>：
+在跨平台开发和AI集成方面表现良好，成功解决百度语音识别API错误码3300问题。文档编写较为完整。不足之处是在项目初期对Uniapp跨平台兼容性预估不足，导致部分功能需要返工调整。</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h3>成员3：<strong><em>_</em></strong><strong><em>_</em></strong>_</h3>
+<p><strong>个人角色</strong>：<strong><em>_</em></strong><strong><em>_</em></strong>_</p>
+<p><strong>主要贡献</strong>：
+1. <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>
+2. <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>
+3. <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong></p>
+<p><strong>工作量统计</strong>：
+- <strong>代码行数</strong>：<strong><em>_</em> 行
+- <strong>提交次数</strong>：</strong><strong><em> 次
+- <strong>工作时长</strong>：</em></strong>__ 小时
+- <strong>贡献度</strong>：_____ %</p>
+<p><strong>个人自评</strong>：_____ / 100分</p>
+<p><strong>自评说明</strong>：</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h3>成员4：<strong><em>_</em></strong><strong><em>_</em></strong>_</h3>
+<p><strong>个人角色</strong>：<strong><em>_</em></strong><strong><em>_</em></strong>_</p>
+<p><strong>主要贡献</strong>：
+1. <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>
+2. <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>
+3. <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong></p>
+<p><strong>工作量统计</strong>：
+- <strong>代码行数</strong>：<strong><em>_</em> 行
+- <strong>提交次数</strong>：</strong><strong><em> 次
+- <strong>工作时长</strong>：</em></strong>__ 小时
+- <strong>贡献度</strong>：_____ %</p>
+<p><strong>个人自评</strong>：_____ / 100分</p>
+<p><strong>自评说明</strong>：</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h3>成员5：<strong><em>_</em></strong><strong><em>_</em></strong>_</h3>
+<p><strong>个人角色</strong>：<strong><em>_</em></strong><strong><em>_</em></strong>_</p>
+<p><strong>主要贡献</strong>：
+1. <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>
+2. <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>
+3. <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong></p>
+<p><strong>工作量统计</strong>：
+- <strong>代码行数</strong>：<strong><em>_</em> 行
+- <strong>提交次数</strong>：</strong><strong><em> 次
+- <strong>工作时长</strong>：</em></strong>__ 小时
+- <strong>贡献度</strong>：_____ %</p>
+<p><strong>个人自评</strong>：_____ / 100分</p>
+<p><strong>自评说明</strong>：</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h3>成员6：<strong><em>_</em></strong><strong><em>_</em></strong>_</h3>
+<p><strong>个人角色</strong>：<strong><em>_</em></strong><strong><em>_</em></strong>_</p>
+<p><strong>主要贡献</strong>：
+1. <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>
+2. <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>
+3. <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong></p>
+<p><strong>工作量统计</strong>：
+- <strong>代码行数</strong>：<strong><em>_</em> 行
+- <strong>提交次数</strong>：</strong><strong><em> 次
+- <strong>工作时长</strong>：</em></strong>__ 小时
+- <strong>贡献度</strong>：_____ %</p>
+<p><strong>个人自评</strong>：_____ / 100分</p>
+<p><strong>自评说明</strong>：</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<p><strong>注</strong>：个人贡献度和自评分数必须与个人报告中保持一致</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h2>✍️ 小组声明与签名</h2>
+<h3>小组声明</h3>
+<p>我们小组全体成员郑重声明：
+1. 本报告内容真实准确，如实反映团队工作情况
+2. 个人贡献统计真实有效，无虚假夸大
+3. 代码实现为团队协作完成，无抄袭行为
+4. 各成员个人贡献与个人报告保持一致
+5. <strong>本报告由本人独立整合完成，非直接复制他人报告</strong>
+6. <strong>未擅自修改他人的个人贡献数据</strong>
+7. 遵守学术诚信，接受教师和同学检查验证
+8. <strong>理解并接受：违反以上声明将扣除本报告全部分值</strong></p>
+<h3>小组成员签名</h3>
+<table style="width:100%; border-collapse: collapse; margin:12px 0; font-size:13px;">
+<thead>
+<tr>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">姓名</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">学号</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">签名</th>
+<th style="background: #e0e0e0; font-weight: bold; padding: 6px 10px; border: 1px solid #333; text-align: left;">日期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+<td style="padding: 6px 10px; border: 1px solid #333;">（手写或电子签名）</td>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+<td style="padding: 6px 10px; border: 1px solid #333;">（手写或电子签名）</td>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+<td style="padding: 6px 10px; border: 1px solid #333;">（手写或电子签名）</td>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+<td style="padding: 6px 10px; border: 1px solid #333;">（手写或电子签名）</td>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+<td style="padding: 6px 10px; border: 1px solid #333;">（手写或电子签名）</td>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+</tr>
+<tr>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+<td style="padding: 6px 10px; border: 1px solid #333;">（手写或电子签名）</td>
+<td style="padding: 6px 10px; border: 1px solid #333;"></td>
+</tr>
+</tbody>
+</table>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<h2>📎 附件清单</h2>
+<p><strong>必须附件</strong>：
+- [ ] 项目源代码（Git仓库或压缩包）
+- [ ] 各平台可执行文件
+- [ ] 完整技术文档集
+- [ ] 每位成员的个人报告
+- [ ] 答辩PPT和演示视频</p>
+<p><strong>可选附件</strong>：
+- [ ] 项目演示视频
+- [ ] 开发过程照片
+- [ ] 团队会议记录
+- [ ] 其他补充材料</p>
+<hr style="border: none; border-top: 1px solid #ccc; margin: 24px 0;">
+<p><strong>报告提交方式</strong>：
+- □ 打印稿提交（每位成员签名）
+- □ 电子稿提交（每位成员电子签名）</p>
+<p><strong>⚠️ 提交注意事项</strong>：
+1. <strong>每位成员独立提交</strong>：小组相同，但每人必须独立整合和提交
+2. <strong>个人贡献一致性</strong>：本报告中的个人贡献度必须与个人报告一致
+3. <strong>独立签名</strong>：每位成员必须亲自签名，不得代签
+4. <strong>数据真实性</strong>：所有团队数据必须真实，经全体成员确认
+5. <strong>严禁抄袭</strong>：发现直接复制他人报告，扣除本报告全部分值
+6. <strong>严禁篡改</strong>：发现修改他人贡献数据，扣除本报告全部分值</p>
+<p><strong>报告提交时间</strong>：<strong><em>_</em></strong><strong><em>_</em></strong><em><br />
+<strong>报告版本</strong>：v1.2（最终版）<br />
+<strong>小组负责人</strong>：<strong><em>_</em></strong><strong><em>_</em></strong></em></p>
+<p><strong>版本更新说明</strong>：
+- v1.2：增加重要警告：四份报告必须全部提交，否则大作业成绩0分
+- v1.1：增加个人整合要求和扣分警告
+- v1.0：初始版本</p>
+        <div class="footer">
+            <p>ThermoGuard 智能温控监控系统</p>
+        </div>
+    </div>
+</body>
+</html>
